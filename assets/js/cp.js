@@ -454,12 +454,15 @@
     const W = el.clientWidth || 600, H = 220;
     const m = { l: 36, r: 8, t: 18, b: 24 };
     const iw = W - m.l - m.r, ih = H - m.t - m.b;
-    const { hi, ticks } = niceTicks(0, Math.max(1, ...items.map((d) => d.total)), 4);
     const band = iw / items.length;
+    // Every column gets its total on top: side by side when they fit, upright on narrow screens.
+    // Extra headroom above the tallest bar so its label never touches the card edge.
+    const upright = band < 24;
+    const maxTotal = Math.max(1, ...items.map((d) => d.total));
+    const { hi, ticks } = niceTicks(0, maxTotal * (upright ? 1.18 : 1.1), 4);
     const bw = Math.min(24, Math.max(2, band - 4));
     const y = (v) => m.t + ih - (v / hi) * ih;
     const every = Math.max(2, Math.ceil(items.length / Math.max(1, Math.floor(iw / 44))));
-    const peak = items.reduce((b, d, i) => (d.total > items[b].total ? i : b), 0);
     const GAP = 2;
 
     const cols = items.map((d, i) => {
@@ -476,7 +479,10 @@
         const r = isTop ? Math.min(4, h, bw / 2) : 0;
         segs += `<path d="M${x0},${yBot}V${yTop + r}Q${x0},${yTop} ${x0 + r},${yTop}H${x0 + bw - r}Q${x0 + bw},${yTop} ${x0 + bw},${yTop + r}V${yBot}Z" fill="var(${p.s.color})"/>`;
       });
-      return `<g data-i="${i}">${segs}<rect x="${m.l + band * i}" y="${m.t}" width="${band}" height="${ih}" fill="transparent"/></g>
+      const label = !d.total ? "" : upright
+        ? `<text class="label-text bar-total" transform="translate(${cx + 4},${y(d.total) - 4}) rotate(-90)">${fmt(d.total)}</text>`
+        : `<text class="label-text bar-total" x="${cx}" y="${y(d.total) - 6}" text-anchor="middle">${fmt(d.total)}</text>`;
+      return `<g data-i="${i}">${segs}<rect x="${m.l + band * i}" y="${m.t}" width="${band}" height="${ih}" fill="transparent"/></g>${label}
         ${i % every === 0 ? `<text class="axis-text" x="${cx}" y="${H - 6}" text-anchor="middle">${d.rating}</text>` : ""}`;
     }).join("");
 
@@ -485,7 +491,6 @@
       ${ticks.map((v) => `<line class="${v === 0 ? "baseline" : "gridline"}" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/>
         <text class="axis-text" x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`).join("")}
       ${cols}
-      <text class="label-text" x="${m.l + band * peak + band / 2}" y="${y(items[peak].total) - 6}" text-anchor="middle">${fmt(items[peak].total)}</text>
     </svg>`;
     const svg = el.querySelector("svg");
     svg.onpointermove = (ev) => {
