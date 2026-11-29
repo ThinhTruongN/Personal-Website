@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-28T15:33:45.384Z",
+ "updatedAt": "2026-11-29T06:49:27.252Z",
  "timezone": "UTC",
  "codeforces": {
   "handle": "NomNomFull",
@@ -452,7 +452,7 @@
     "place": 11043
    }
   ],
-  "solved": 12,
+  "solved": 17,
   "daily": {
    "2026-03-26": 1,
    "2026-03-31": 1,
@@ -462,7 +462,8 @@
    "2026-07-22": 1,
    "2026-07-23": 1,
    "2026-07-30": 1,
-   "2026-08-28": 1
+   "2026-08-28": 1,
+   "2026-11-29": 5
   }
  },
  "leetcode": {
@@ -1904,12 +1905,12 @@
    ]
   }
  },
- "totalSolved": 1183,
+ "totalSolved": 1188,
  "ratingDistribution": {
   "buckets": {
    "800": {
     "codeforces": 92,
-    "atcoder": 4,
+    "atcoder": 7,
     "leetcode": 81,
     "sheet": 9
    },
@@ -1925,7 +1926,7 @@
    },
    "1100": {
     "codeforces": 19,
-    "atcoder": 2,
+    "atcoder": 1,
     "leetcode": 38,
     "sheet": 13
    },
@@ -1937,6 +1938,7 @@
    },
    "1300": {
     "codeforces": 30,
+    "atcoder": 1,
     "leetcode": 31,
     "sheet": 9
    },
@@ -1947,12 +1949,12 @@
    },
    "1500": {
     "codeforces": 25,
-    "atcoder": 1,
     "leetcode": 32,
     "sheet": 7
    },
    "1600": {
     "codeforces": 24,
+    "atcoder": 2,
     "leetcode": 16,
     "sheet": 9
    },
@@ -1977,12 +1979,12 @@
    },
    "2100": {
     "codeforces": 7,
-    "atcoder": 1,
     "leetcode": 10,
     "sheet": 1
    },
    "2200": {
     "codeforces": 6,
+    "atcoder": 1,
     "leetcode": 6,
     "sheet": 1
    },
@@ -1993,11 +1995,14 @@
    },
    "2400": {
     "codeforces": 4,
-    "atcoder": 2,
+    "atcoder": 1,
     "leetcode": 1
    },
    "2500": {
     "leetcode": 1
+   },
+   "2600": {
+    "atcoder": 2
    },
    "2700": {
     "codeforces": 1,
