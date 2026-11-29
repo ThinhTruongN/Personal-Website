@@ -67,6 +67,7 @@ function problemKey(url) {
   if ((m = url.match(/codeforces\.com\/problemset\/problem\/(\d+)\/(\w+)/))) return `cf:${m[1]}${m[2]}`;
   if ((m = url.match(/atcoder\.jp\/contests\/[^/]+\/tasks\/(\w+)/))) return `ac:${m[1]}`;
   if ((m = url.match(/usaco\.org\/.*cpid=(\d+)/))) return `usaco:${m[1]}`;
+  if ((m = url.match(/leetcode\.(?:com|cn)\/problems\/([\w-]+)/))) return `lc:${m[1]}`;
   return url.trim().replace(/\/+$/, "");
 }
 
@@ -178,12 +179,14 @@ async function fetchAtCoder(handle) {
 
 // AtCoder difficulty -> Codeforces-equivalent rating (rough estimate).
 // Low difficulties are first un-clipped the way AtCoder Problems displays them,
-// then mapped linearly using rank-tier anchors (AtCoder green 800 ≈ CF 1200,
-// blue 1600 ≈ CF 1800, orange 2400 ≈ CF 2400), clamped to CF's 800–3500 range.
+// then mapped linearly: CF ≈ 0.85 × AtCoder + 550 (AtCoder green 800 ≈ CF 1200,
+// blue 1600 ≈ CF 1900, yellow 2000 ≈ CF 2250, orange 2400 ≈ CF 2600), since
+// AtCoder's scale sits a few hundred points below Codeforces at the high end.
+// Clamped to CF's 800–3500 range.
 function atcoderToCF(d) {
   if (d == null) return null;
   if (d < 400) d = 400 / Math.exp((400 - d) / 400);
-  return Math.min(3500, Math.max(800, Math.round((0.75 * d + 600) / 100) * 100));
+  return Math.min(3500, Math.max(800, Math.round((0.85 * d + 550) / 100) * 100));
 }
 
 // ------------------------------------------------------------------ LeetCode
@@ -388,13 +391,15 @@ for (const [name, job] of Object.entries(jobs)) {
   }
 }
 
-// Unique-problem total: union of known problem keys, plus LeetCode's count
-// (LeetCode's per-problem list isn't public, so it can't be de-duplicated).
+// Unique-problem total: union of known problem keys, plus LeetCode's profile count.
+// A sheet row linking to a LeetCode problem already in your LeetCode list is
+// covered by that count, so it isn't added again.
 const keys = new Set();
+const lcKnown = new Set((out.leetcode?._rated || []).map((p) => p.key));
 for (const k of out.codeforces?._keys || []) keys.add(k);
 for (const k of out.atcoder?._keys || []) keys.add(k);
-for (const k of out.sheet?.cses?._keys || []) keys.add(k);
-for (const t of out.sheet?.usacoGuide?.tiers || []) for (const k of t._keys || []) keys.add(k);
+for (const k of out.sheet?.cses?._keys || []) if (!lcKnown.has(k)) keys.add(k);
+for (const t of out.sheet?.usacoGuide?.tiers || []) for (const k of t._keys || []) if (!lcKnown.has(k)) keys.add(k);
 out.totalSolved = keys.size + (out.leetcode?.solved || 0);
 // A fallback platform has no key list, so the union would undercount — keep the last good total.
 if (Object.keys(out.errors).length && previous.totalSolved > out.totalSolved) out.totalSolved = previous.totalSolved;
