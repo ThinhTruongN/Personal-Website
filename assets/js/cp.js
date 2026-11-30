@@ -9,6 +9,8 @@
     { id: "atcoder", name: "AtCoder", color: "--ac", unit: "solved" },
     { id: "leetcode", name: "LeetCode", color: "--lc", unit: "submissions" },
   ];
+  // Activity also counts CSES / USACO Guide solves logged from the spreadsheet.
+  const ACTIVITY = [...PLATFORMS, { id: "sheet", name: "CSES / USACO", color: "--sheet", unit: "solved" }];
   const $ = (id) => document.getElementById(id);
   const fmt = (n) => (n == null ? "—" : Number(n).toLocaleString("en-US"));
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -58,8 +60,8 @@
 
   // ---------------------------------------------------------- activity model
   function buildActivity(data) {
-    const days = {}; // day -> { codeforces, atcoder, leetcode }
-    for (const p of PLATFORMS) {
+    const days = {}; // day -> { codeforces, atcoder, leetcode, sheet }
+    for (const p of ACTIVITY) {
       for (const [d, n] of Object.entries(data[p.id]?.daily || {})) {
         (days[d] ||= {})[p.id] = n;
       }
@@ -67,7 +69,7 @@
     return days;
   }
   const dayTotal = (entry, filter) =>
-    !entry ? 0 : filter === "all" ? PLATFORMS.reduce((a, p) => a + (entry[p.id] || 0), 0) : entry[filter] || 0;
+    !entry ? 0 : filter === "all" ? ACTIVITY.reduce((a, p) => a + (entry[p.id] || 0), 0) : entry[filter] || 0;
 
   function streaks(days, today) {
     const active = Object.keys(days).filter((d) => dayTotal(days[d], "all") > 0).sort();
@@ -256,9 +258,9 @@
   }
 
   function renderHeatmapControls(data, days, rerender) {
-    const available = PLATFORMS.filter((p) => data[p.id]);
+    const available = ACTIVITY.filter((p) => data[p.id]);
     $("heatmap-platforms").innerHTML = [`<button type="button" data-id="all" aria-pressed="${heat.platform === "all"}">All</button>`]
-      .concat(PLATFORMS.map((p) => `<button type="button" data-id="${p.id}" aria-pressed="${heat.platform === p.id}" ${available.includes(p) ? "" : "disabled"}>
+      .concat(ACTIVITY.map((p) => `<button type="button" data-id="${p.id}" aria-pressed="${heat.platform === p.id}" ${available.includes(p) ? "" : "disabled"}>
         <span class="swatch" style="background:var(${p.color})"></span>${p.name}</button>`)).join("");
     $("heatmap-platforms").onclick = (e) => {
       const b = e.target.closest("button[data-id]");
@@ -310,10 +312,9 @@
     el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Activity heatmap: ${activeDays} active days">${months}${dayLabels}${cells}</svg>`;
     el.scrollLeft = el.scrollWidth; // most recent weeks visible on narrow screens
 
-    const label = heat.platform === "all" ? "activity" : PLATFORMS.find((p) => p.id === heat.platform).unit;
     const rangeText = heat.range === "past" ? "in the past 12 months" : `in ${heat.range}`;
     $("heatmap-caption").textContent = `${fmt(activeDays)} active days ${rangeText}`
-      + (heat.platform === "codeforces" || heat.platform === "atcoder" ? ` · ${fmt(total)} problems solved` : "");
+      + (["codeforces", "atcoder", "sheet"].includes(heat.platform) ? ` · ${fmt(total)} problems solved` : "");
 
     $("heatmap-legend").innerHTML = `Less ${[0, 1, 2, 3, 4].map((l) => `<i style="background:var(--seq-${l})"></i>`).join("")} More`;
 
@@ -322,7 +323,7 @@
       const r = ev.target.closest("rect[data-d]");
       if (!r) return hideTip();
       const d = r.dataset.d, e = days[d] || {};
-      const rows = PLATFORMS.filter((p) => (heat.platform === "all" || heat.platform === p.id) && data[p.id])
+      const rows = ACTIVITY.filter((p) => (heat.platform === "all" || heat.platform === p.id) && data[p.id])
         .map((p) => `<div class="tt-row"><span class="swatch" style="background:var(${p.color})"></span><span>${p.name}</span><span>${fmt(e[p.id] || 0)} ${p.unit}</span></div>`).join("");
       showTip(`<div class="tt-title">${prettyDay(d)}</div>${rows || '<div class="tt-sub">No activity</div>'}`, ev.clientX, ev.clientY);
     };

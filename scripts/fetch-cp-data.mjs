@@ -64,7 +64,7 @@ function problemKey(url) {
   let m;
   if ((m = url.match(/cses\.fi\/problemset\/task\/(\d+)/))) return `cses:${m[1]}`;
   if ((m = url.match(/codeforces\.com\/(?:contest|gym)\/(\d+)\/problem\/(\w+)/))) return `cf:${m[1]}${m[2]}`;
-  if ((m = url.match(/codeforces\.com\/problemset\/problem\/(\d+)\/(\w+)/))) return `cf:${m[1]}${m[2]}`;
+  if ((m = url.match(/codeforces\.com\/problemset\/(?:problem|gymProblem)\/(\d+)\/(\w+)/))) return `cf:${m[1]}${m[2]}`;
   if ((m = url.match(/atcoder\.jp\/contests\/[^/]+\/tasks\/(\w+)/))) return `ac:${m[1]}`;
   if ((m = url.match(/usaco\.org\/.*cpid=(\d+)/))) return `usaco:${m[1]}`;
   if ((m = url.match(/leetcode\.(?:com|cn)\/problems\/([\w-]+)/))) return `lc:${m[1]}`;
@@ -326,6 +326,7 @@ async function fetchSheetTab(id, tab) {
   const categories = [];
   const index = new Map();
   const solvedKeys = [];
+  const solvedIds = []; // every solved row, linked or not — for the activity log
   const rated = [];
   for (const r of rows) {
     const name = r.CATEGORY || "Other";
@@ -336,6 +337,7 @@ async function fetchSheetTab(id, tab) {
       c.solved++;
       const key = problemKey(r.LINK);
       if (key) solvedKeys.push(key);
+      solvedIds.push(key || `${tab}:${r.NAME}`);
       const n = parseInt(r["Rating (CF estimate)"], 10);
       rated.push({ key: key || r.NAME, rating: Number.isFinite(n) ? n : null });
     }
@@ -346,6 +348,7 @@ async function fetchSheetTab(id, tab) {
     total: rows.length,
     categories,
     _keys: solvedKeys,
+    _ids: solvedIds,
     _rated: rated,
   };
 }
@@ -356,6 +359,7 @@ async function fetchSheet() {
   const tiers = [];
   for (const tab of usacoGuide) tiers.push(await fetchSheetTab(id, tab));
   return {
+    _ids: [csesTab, ...tiers].flatMap((t) => t._ids),
     cses: csesTab,
     usacoGuide: {
       solved: tiers.reduce((a, t) => a + t.solved, 0),
@@ -408,11 +412,19 @@ if (Object.keys(out.errors).length && previous.totalSolved > out.totalSolved) ou
 // Each problem counts once: a sheet row linking to a Codeforces/AtCoder problem
 // you've solved there is counted under that platform, not the sheet.
 // LeetCode joins once data/leetcode-solved.json exists (see leetcode-backfill.mjs).
+// When a platform has no rating for a problem (e.g. Codeforces gym problems),
+// the sheet's "Rating (CF estimate)" for the same problem is used instead.
 function ratingDistribution() {
   const buckets = {}, unrated = {}, seen = new Set();
+  const sheetRated = [
+    ...(out.sheet?.cses?._rated || []),
+    ...(out.sheet?.usacoGuide?.tiers || []).flatMap((t) => t._rated || []),
+  ];
+  const sheetRating = new Map(sheetRated.filter((p) => p.rating != null).map((p) => [p.key, p.rating]));
   const add = (source, { key, rating }) => {
     if (seen.has(key)) return;
     seen.add(key);
+    rating ??= sheetRating.get(key) ?? null;
     if (rating == null) return bump(unrated, source);
     const b = String(Math.min(3500, Math.max(800, Math.round(rating / 100) * 100)));
     bump((buckets[b] ||= {}), source);
@@ -420,8 +432,7 @@ function ratingDistribution() {
   for (const p of out.codeforces?._rated || []) add("codeforces", p);
   for (const p of out.atcoder?._rated || []) add("atcoder", p);
   for (const p of out.leetcode?._rated || []) add("leetcode", p);
-  for (const p of out.sheet?.cses?._rated || []) add("sheet", p);
-  for (const t of out.sheet?.usacoGuide?.tiers || []) for (const p of t._rated || []) add("sheet", p);
+  for (const p of sheetRated) add("sheet", p);
   return { buckets, unrated, includesLeetCode: Boolean(out.leetcode?._rated) };
 }
 // A platform that fell back to old data has no problem list — keep the last good chart.
@@ -429,10 +440,33 @@ out.ratingDistribution = !Object.keys(out.errors).length || !previous.ratingDist
   ? ratingDistribution()
   : previous.ratingDistribution;
 
+// Sheet activity per day. The sheet has no dates, so data/sheet-solved.json
+// remembers when each row was first seen as solved: a row that turns "Yes"
+// gets the date of the run that notices it. Rows already solved when the log
+// was created have no date (null) and don't appear in the heatmap.
+// Problems you also solved on Codeforces/AtCoder are left out here — those
+// platforms already show them on the real day.
+const SHEET_LOG = resolve(ROOT, "data/sheet-solved.json");
+if (out.sheet && !out.errors.sheet) {
+  let log = null;
+  try { log = JSON.parse(await readFile(SHEET_LOG, "utf8")); } catch {}
+  const before = log?.solved || {};
+  const today = dayOf(Date.now() / 1000);
+  const solved = {};
+  for (const id of [...new Set(out.sheet._ids)].sort()) solved[id] = id in before ? before[id] : log ? today : null;
+  await writeFile(SHEET_LOG, JSON.stringify({ solved }, null, 1) + "\n");
+
+  const onPlatform = new Set([...(out.codeforces?._keys || []), ...(out.atcoder?._keys || [])]);
+  const daily = {};
+  for (const [id, d] of Object.entries(solved)) if (d && !onPlatform.has(id)) bump(daily, d);
+  out.sheet.daily = daily;
+}
+
 // Drop the internal key lists before writing.
-const strip = (o) => o && Object.fromEntries(Object.entries(o).filter(([k]) => k !== "_keys" && k !== "_rated"));
+const strip = (o) => o && Object.fromEntries(Object.entries(o).filter(([k]) => !["_keys", "_rated", "_ids"].includes(k)));
 for (const p of ["codeforces", "atcoder", "leetcode"]) out[p] = strip(out[p]);
 if (out.sheet) {
+  delete out.sheet._ids;
   out.sheet.cses = strip(out.sheet.cses);
   out.sheet.usacoGuide.tiers = out.sheet.usacoGuide.tiers.map(strip);
 }
