@@ -24,10 +24,10 @@
   --sheet: #eda100;
 
   --seq-0: #ededed;
-  --seq-1: #e0dcfa;
-  --seq-2: #b3a9f0;
-  --seq-3: #8172e3;
-  --seq-4: #4a3aa7;
+  --seq-1: #c3bbf4;
+  --seq-2: #9a8eeb;
+  --seq-3: #6a5ad8;
+  --seq-4: #3b2d94;
   --track: #efedfb;
 
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -53,10 +53,10 @@
     --lc: #199e70;
     --sheet: #c98500;
     --seq-0: #222222;
-    --seq-1: #2e2766;
-    --seq-2: #4a3aa7;
-    --seq-3: #7062dd;
-    --seq-4: #b3a9f0;
+    --seq-1: #3e3492;
+    --seq-2: #5a4bc4;
+    --seq-3: #8173e6;
+    --seq-4: #c3bbf4;
     --track: #24213a;
   }
 }
@@ -79,10 +79,10 @@
   --lc: #199e70;
   --sheet: #c98500;
   --seq-0: #222222;
-  --seq-1: #2e2766;
-  --seq-2: #4a3aa7;
-  --seq-3: #7062dd;
-  --seq-4: #b3a9f0;
+  --seq-1: #3e3492;
+  --seq-2: #5a4bc4;
+  --seq-3: #8173e6;
+  --seq-4: #c3bbf4;
   --track: #24213a;
 }
 

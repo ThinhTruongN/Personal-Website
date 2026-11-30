@@ -28,6 +28,8 @@ A GitHub Action (`.github/workflows/update-cp-data.yml`) re-runs the script ever
 
 Notes:
 - **LeetCode daily counts are submissions**, not unique solves — LeetCode doesn't expose per-day solves publicly.
+- **CSES / USACO Guide activity**: the sheet has no dates, so `data/sheet-solved.json` records the day each row is first seen as `Yes` (rows solved before this log existed have no date and don't appear in the heatmap). Since the Action runs once a day at 06:17 UTC, a solve shows on the day of the run that picks it up. Sheet problems you also solved on Codeforces/AtCoder appear under that platform instead.
+- **Sheet ratings fill gaps**: when a platform has no rating for a problem (e.g. Codeforces gym problems), the sheet's "Rating (CF estimate)" is used in the difficulty chart.
 - **"Problems solved"** is de-duplicated across Codeforces, AtCoder, CSES and the USACO Guide sheet by problem link; LeetCode's count is added on top.
 - The spreadsheet must stay shared as "Anyone with the link can view".
 
