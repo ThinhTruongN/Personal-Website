@@ -1,6 +1,6 @@
 {
  "username": "NomNomCode",
- "updatedAt": "2026-11-21T21:26:32.415Z",
+ "updatedAt": "2026-12-01T17:15:02.182Z",
  "problems": [
   {
    "slug": "merge-strings-alternately",
@@ -4075,6 +4075,36 @@
    "title": "Regular Expression Matching",
    "difficulty": "Hard",
    "t": 1793072767
+  },
+  {
+   "slug": "basic-calculator",
+   "title": "Basic Calculator",
+   "difficulty": "Hard",
+   "t": 1796099144
+  },
+  {
+   "slug": "power-of-two",
+   "title": "Power of Two",
+   "difficulty": "Easy",
+   "t": 1796099768
+  },
+  {
+   "slug": "number-of-digit-one",
+   "title": "Number of Digit One",
+   "difficulty": "Hard",
+   "t": 1796100102
+  },
+  {
+   "slug": "find-the-k-th-character-in-string-game-i",
+   "title": "Find the K-th Character in String Game I",
+   "difficulty": "Easy",
+   "t": 1796100609
+  },
+  {
+   "slug": "find-the-k-th-character-in-string-game-ii",
+   "title": "Find the K-th Character in String Game II",
+   "difficulty": "Hard",
+   "t": 1796100790
   }
  ]
 }
