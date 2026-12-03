@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-02T02:35:50.837Z",
+ "updatedAt": "2026-12-03T07:25:31.679Z",
  "timezone": "UTC",
  "codeforces": {
   "handle": "NomNomFull",
@@ -218,7 +218,7 @@
     "place": 22
    }
   ],
-  "solved": 387,
+  "solved": 389,
   "solvedByRating": {
    "800": 92,
    "900": 19,
@@ -227,7 +227,7 @@
    "1200": 25,
    "1300": 30,
    "1400": 17,
-   "1500": 25,
+   "1500": 27,
    "1600": 24,
    "1700": 25,
    "1800": 18,
@@ -243,26 +243,26 @@
    "unrated": 7
   },
   "tags": {
-   "bitmasks": 23,
+   "binary search": 53,
+   "bitmasks": 24,
+   "data structures": 58,
+   "dp": 83,
+   "greedy": 176,
+   "math": 142,
    "constructive algorithms": 82,
    "interactive": 6,
-   "math": 141,
    "sortings": 48,
    "strings": 29,
-   "data structures": 57,
    "implementation": 99,
-   "dp": 82,
    "geometry": 4,
    "brute force": 70,
    "dsu": 13,
-   "greedy": 175,
    "two pointers": 36,
    "graphs": 19,
    "expression parsing": 2,
    "combinatorics": 14,
    "divide and conquer": 9,
    "dfs and similar": 26,
-   "binary search": 52,
    "trees": 22,
    "games": 13,
    "shortest paths": 4,
@@ -281,6 +281,7 @@
    "flows": 2
   },
   "daily": {
+   "2026-12-03": 2,
    "2026-12-01": 2,
    "2026-11-30": 2,
    "2026-01-11": 4,
@@ -632,10 +633,10 @@
     "place": 165
    }
   ],
-  "solved": 684,
+  "solved": 685,
   "solvedByDifficulty": {
    "easy": 203,
-   "medium": 368,
+   "medium": 369,
    "hard": 113
   },
   "daily": {
@@ -1021,7 +1022,8 @@
    "2026-10-02": 1,
    "2026-10-11": 5,
    "2026-10-27": 1,
-   "2026-12-01": 7
+   "2026-12-01": 7,
+   "2026-12-02": 1
   }
  },
  "sheet": {
@@ -1123,7 +1125,7 @@
    ]
   },
   "usacoGuide": {
-   "solved": 39,
+   "solved": 40,
    "total": 1496,
    "tiers": [
     {
@@ -1474,12 +1476,12 @@
     },
     {
      "name": "Platinum",
-     "solved": 1,
+     "solved": 2,
      "total": 288,
      "categories": [
       {
        "name": "More Applications of Segment Tree",
-       "solved": 1,
+       "solved": 2,
        "total": 15
       },
       {
@@ -1912,7 +1914,7 @@
    "2026-12-01": 2
   }
  },
- "totalSolved": 1199,
+ "totalSolved": 1202,
  "ratingDistribution": {
   "buckets": {
    "800": {
@@ -1955,7 +1957,7 @@
     "sheet": 6
    },
    "1500": {
-    "codeforces": 25,
+    "codeforces": 27,
     "atcoder": 1,
     "leetcode": 32,
     "sheet": 7
@@ -2025,7 +2027,7 @@
   },
   "unrated": {
    "codeforces": 6,
-   "leetcode": 252
+   "leetcode": 253
   },
   "includesLeetCode": true
  }

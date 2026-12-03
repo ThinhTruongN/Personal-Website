@@ -1,6 +1,6 @@
 {
  "username": "NomNomCode",
- "updatedAt": "2026-12-01T17:15:02.182Z",
+ "updatedAt": "2026-12-03T07:25:41.906Z",
  "problems": [
   {
    "slug": "merge-strings-alternately",
@@ -4105,6 +4105,12 @@
    "title": "Find the K-th Character in String Game II",
    "difficulty": "Hard",
    "t": 1796100790
+  },
+  {
+   "slug": "different-ways-to-add-parentheses",
+   "title": "Different Ways to Add Parentheses",
+   "difficulty": "Medium",
+   "t": 1796238328
   }
  ]
 }
