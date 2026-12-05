@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04T14:53:20.227Z",
+ "updatedAt": "2026-12-05T15:39:31.541Z",
  "timezone": "UTC",
  "codeforces": {
   "handle": "NomNomFull",
@@ -220,27 +220,27 @@
   ],
   "solved": 389,
   "solvedByRating": {
-   "800": 92,
+   "800": 93,
    "900": 19,
-   "1000": 22,
+   "1000": 23,
    "1100": 19,
    "1200": 25,
-   "1300": 30,
+   "1300": 31,
    "1400": 17,
    "1500": 27,
    "1600": 24,
-   "1700": 25,
+   "1700": 26,
    "1800": 18,
    "1900": 17,
    "2000": 17,
-   "2100": 7,
+   "2100": 8,
    "2200": 6,
    "2300": 10,
-   "2400": 4,
+   "2400": 5,
    "2700": 1,
    "2800": 1,
    "3000": 1,
-   "unrated": 7
+   "unrated": 1
   },
   "tags": {
    "binary search": 53,
@@ -1918,7 +1918,7 @@
  "ratingDistribution": {
   "buckets": {
    "800": {
-    "codeforces": 92,
+    "codeforces": 93,
     "atcoder": 8,
     "leetcode": 81,
     "sheet": 9
@@ -1929,7 +1929,7 @@
     "sheet": 2
    },
    "1000": {
-    "codeforces": 22,
+    "codeforces": 23,
     "leetcode": 54,
     "sheet": 10
    },
@@ -1946,7 +1946,7 @@
     "sheet": 13
    },
    "1300": {
-    "codeforces": 30,
+    "codeforces": 31,
     "atcoder": 1,
     "leetcode": 31,
     "sheet": 9
@@ -1969,7 +1969,7 @@
     "sheet": 10
    },
    "1700": {
-    "codeforces": 25,
+    "codeforces": 26,
     "leetcode": 18,
     "sheet": 10
    },
@@ -1988,7 +1988,7 @@
     "leetcode": 8
    },
    "2100": {
-    "codeforces": 7,
+    "codeforces": 8,
     "leetcode": 10,
     "sheet": 1
    },
@@ -2004,7 +2004,7 @@
     "sheet": 1
    },
    "2400": {
-    "codeforces": 4,
+    "codeforces": 5,
     "atcoder": 1,
     "leetcode": 1
    },
@@ -2026,7 +2026,6 @@
    }
   },
   "unrated": {
-   "codeforces": 6,
    "leetcode": 253
   },
   "includesLeetCode": true
