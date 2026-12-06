@@ -1,6 +1,6 @@
 {
  "username": "NomNomCode",
- "updatedAt": "2026-12-03T07:25:41.906Z",
+ "updatedAt": "2026-12-06T15:41:26.707Z",
  "problems": [
   {
    "slug": "merge-strings-alternately",
@@ -4111,6 +4111,24 @@
    "title": "Different Ways to Add Parentheses",
    "difficulty": "Medium",
    "t": 1796238328
+  },
+  {
+   "slug": "unique-paths-ii",
+   "title": "Unique Paths II",
+   "difficulty": "Medium",
+   "t": 1796506277
+  },
+  {
+   "slug": "resulting-string-after-adjacent-removals",
+   "title": "Resulting String After Adjacent Removals",
+   "difficulty": "Medium",
+   "t": 1796509101
+  },
+  {
+   "slug": "valid-arrangement-of-pairs",
+   "title": "Valid Arrangement of Pairs",
+   "difficulty": "Hard",
+   "t": 1796531968
   }
  ]
 }
