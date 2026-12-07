@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-06T15:41:14.894Z",
+ "updatedAt": "2026-12-07T19:37:20.734Z",
  "timezone": "UTC",
  "codeforces": {
   "handle": "NomNomFull",
@@ -455,7 +455,7 @@
     "place": 11043
    }
   ],
-  "solved": 18,
+  "solved": 19,
   "daily": {
    "2026-03-26": 1,
    "2026-03-31": 1,
@@ -467,7 +467,8 @@
    "2026-07-30": 1,
    "2026-08-28": 1,
    "2026-11-29": 5,
-   "2026-12-01": 1
+   "2026-12-01": 1,
+   "2026-12-06": 1
   }
  },
  "leetcode": {
@@ -1127,7 +1128,7 @@
    ]
   },
   "usacoGuide": {
-   "solved": 40,
+   "solved": 41,
    "total": 1496,
    "tiers": [
     {
@@ -1219,7 +1220,7 @@
     },
     {
      "name": "Silver",
-     "solved": 9,
+     "solved": 10,
      "total": 265,
      "categories": [
       {
@@ -1294,7 +1295,7 @@
       },
       {
        "name": "Intro to Bitwise Operators",
-       "solved": 1,
+       "solved": 2,
        "total": 17
       },
       {
@@ -1916,7 +1917,7 @@
    "2026-12-01": 2
   }
  },
- "totalSolved": 1205,
+ "totalSolved": 1206,
  "ratingDistribution": {
   "buckets": {
    "800": {
@@ -1949,7 +1950,7 @@
    },
    "1300": {
     "codeforces": 31,
-    "atcoder": 1,
+    "atcoder": 2,
     "leetcode": 31,
     "sheet": 9
    },
