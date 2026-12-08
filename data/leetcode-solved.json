@@ -1,6 +1,6 @@
 {
  "username": "NomNomCode",
- "updatedAt": "2026-12-06T15:41:26.707Z",
+ "updatedAt": "2026-12-08T18:30:37.199Z",
  "problems": [
   {
    "slug": "merge-strings-alternately",
@@ -4129,6 +4129,12 @@
    "title": "Valid Arrangement of Pairs",
    "difficulty": "Hard",
    "t": 1796531968
+  },
+  {
+   "slug": "minimum-average-difference",
+   "title": "Minimum Average Difference",
+   "difficulty": "Medium",
+   "t": 1796690843
   }
  ]
 }
