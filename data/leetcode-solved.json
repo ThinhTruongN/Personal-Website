@@ -1,6 +1,6 @@
 {
  "username": "NomNomCode",
- "updatedAt": "2026-12-08T18:30:37.199Z",
+ "updatedAt": "2026-12-09T21:03:02.961Z",
  "problems": [
   {
    "slug": "merge-strings-alternately",
@@ -4135,6 +4135,12 @@
    "title": "Minimum Average Difference",
    "difficulty": "Medium",
    "t": 1796690843
+  },
+  {
+   "slug": "match-substring-after-replacement",
+   "title": "Match Substring After Replacement",
+   "difficulty": "Hard",
+   "t": 1796786953
   }
  ]
 }
