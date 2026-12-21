@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T15:26:26.686Z",
+ "updatedAt": "2026-12-21T18:34:02.574Z",
  "timezone": "UTC",
  "codeforces": {
   "handle": "NomNomFull",
@@ -1132,7 +1132,7 @@
    ]
   },
   "usacoGuide": {
-   "solved": 41,
+   "solved": 43,
    "total": 1496,
    "tiers": [
     {
@@ -1311,7 +1311,7 @@
     },
     {
      "name": "Gold",
-     "solved": 17,
+     "solved": 19,
      "total": 434,
      "categories": [
       {
@@ -1356,7 +1356,7 @@
       },
       {
        "name": "Longest Increasing Subsequence",
-       "solved": 0,
+       "solved": 2,
        "total": 12
       },
       {
@@ -1918,10 +1918,11 @@
    ]
   },
   "daily": {
+   "2026-12-21": 1,
    "2026-12-01": 2
   }
  },
- "totalSolved": 1212,
+ "totalSolved": 1213,
  "ratingDistribution": {
   "buckets": {
    "800": {
@@ -2010,7 +2011,7 @@
    "2300": {
     "codeforces": 10,
     "leetcode": 3,
-    "sheet": 1
+    "sheet": 2
    },
    "2400": {
     "codeforces": 5,
