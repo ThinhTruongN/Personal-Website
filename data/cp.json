@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T04:36:46.485Z",
+ "updatedAt": "2026-12-22T05:05:01.160Z",
  "timezone": "UTC",
  "codeforces": {
   "handle": "NomNomFull",
@@ -1133,7 +1133,7 @@
    ]
   },
   "usacoGuide": {
-   "solved": 53,
+   "solved": 72,
    "total": 1496,
    "tiers": [
     {
@@ -1225,7 +1225,7 @@
     },
     {
      "name": "Silver",
-     "solved": 10,
+     "solved": 14,
      "total": 265,
      "categories": [
       {
@@ -1300,24 +1300,24 @@
       },
       {
        "name": "Intro to Bitwise Operators",
-       "solved": 2,
+       "solved": 5,
        "total": 17
       },
       {
        "name": "Additional Practice for USACO Silver",
-       "solved": 0,
+       "solved": 1,
        "total": 69
       }
      ]
     },
     {
      "name": "Gold",
-     "solved": 29,
+     "solved": 40,
      "total": 434,
      "categories": [
       {
        "name": "Divisibility",
-       "solved": 4,
+       "solved": 7,
        "total": 16
       },
       {
@@ -1332,7 +1332,7 @@
       },
       {
        "name": "Combinatorics",
-       "solved": 0,
+       "solved": 1,
        "total": 19
       },
       {
@@ -1352,7 +1352,7 @@
       },
       {
        "name": "Paths on Grids",
-       "solved": 0,
+       "solved": 1,
        "total": 12
       },
       {
@@ -1382,7 +1382,7 @@
       },
       {
        "name": "Range DP",
-       "solved": 0,
+       "solved": 1,
        "total": 9
       },
       {
@@ -1392,7 +1392,7 @@
       },
       {
        "name": "Shortest Paths with Unweighted Edges",
-       "solved": 0,
+       "solved": 2,
        "total": 17
       },
       {
@@ -1402,7 +1402,7 @@
       },
       {
        "name": "Topological Sort",
-       "solved": 0,
+       "solved": 2,
        "total": 13
       },
       {
@@ -1422,7 +1422,7 @@
       },
       {
        "name": "Stacks",
-       "solved": 0,
+       "solved": 1,
        "total": 17
       },
       {
@@ -1484,7 +1484,7 @@
     },
     {
      "name": "Platinum",
-     "solved": 2,
+     "solved": 4,
      "total": 288,
      "categories": [
       {
@@ -1529,7 +1529,7 @@
       },
       {
        "name": "Square Root Decomposition",
-       "solved": 0,
+       "solved": 1,
        "total": 24
       },
       {
@@ -1574,7 +1574,7 @@
       },
       {
        "name": "Small-To-Large Merging",
-       "solved": 0,
+       "solved": 1,
        "total": 7
       },
       {
@@ -1676,7 +1676,7 @@
     },
     {
      "name": "Advanced",
-     "solved": 0,
+     "solved": 2,
      "total": 393,
      "categories": [
       {
@@ -1701,7 +1701,7 @@
       },
       {
        "name": "Segment Tree Beats",
-       "solved": 0,
+       "solved": 1,
        "total": 10
       },
       {
@@ -1831,7 +1831,7 @@
       },
       {
        "name": "String Searching",
-       "solved": 0,
+       "solved": 1,
        "total": 40
       },
       {
