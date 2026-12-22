@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T05:15:45.113Z",
+ "updatedAt": "2026-12-22T12:50:21.340Z",
  "timezone": "UTC",
  "codeforces": {
   "handle": "NomNomFull",
@@ -456,7 +456,7 @@
     "place": 11040
    }
   ],
-  "solved": 23,
+  "solved": 25,
   "daily": {
    "2026-03-26": 1,
    "2026-03-31": 1,
@@ -470,7 +470,9 @@
    "2026-11-29": 5,
    "2026-12-01": 1,
    "2026-12-06": 1,
-   "2026-12-09": 4
+   "2026-12-09": 4,
+   "2026-12-21": 1,
+   "2026-12-22": 1
   }
  },
  "leetcode": {
@@ -1133,7 +1135,7 @@
    ]
   },
   "usacoGuide": {
-   "solved": 121,
+   "solved": 123,
    "total": 1496,
    "tiers": [
     {
@@ -1312,7 +1314,7 @@
     },
     {
      "name": "Gold",
-     "solved": 66,
+     "solved": 68,
      "total": 434,
      "categories": [
       {
@@ -1347,7 +1349,7 @@
       },
       {
        "name": "Knapsack DP",
-       "solved": 8,
+       "solved": 9,
        "total": 22
       },
       {
@@ -1357,7 +1359,7 @@
       },
       {
        "name": "Longest Increasing Subsequence",
-       "solved": 4,
+       "solved": 5,
        "total": 12
       },
       {
@@ -1923,7 +1925,7 @@
    "2026-12-22": 1
   }
  },
- "totalSolved": 1214,
+ "totalSolved": 1216,
  "ratingDistribution": {
   "buckets": {
    "800": {
@@ -1990,6 +1992,7 @@
    },
    "1900": {
     "codeforces": 17,
+    "atcoder": 1,
     "leetcode": 5,
     "sheet": 9
    },
@@ -2005,7 +2008,7 @@
    },
    "2200": {
     "codeforces": 6,
-    "atcoder": 1,
+    "atcoder": 2,
     "leetcode": 6,
     "sheet": 1
    },
