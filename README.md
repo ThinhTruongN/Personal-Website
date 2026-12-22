@@ -22,16 +22,38 @@ To add a project or paper, add an entry to the JSON file — no code changes nee
 | Codeforces | rating history, unique problems solved per day, solved by difficulty | `codeforces.com/api` |
 | AtCoder | rating history, unique problems solved per day | `atcoder.jp/users/<handle>/history/json`, [AtCoder Problems API](https://github.com/kenkoooo/AtCoderProblems) |
 | LeetCode | contest rating history, solved by difficulty, submissions per day | `leetcode.com/graphql` |
-| Google Sheet | CSES and USACO Guide progress (rows with `SOLVE = Yes`) | public CSV export |
+| Google Sheet | CSES and USACO Guide curriculum progress | public CSV export |
 
-A GitHub Action (`.github/workflows/update-cp-data.yml`) re-runs the script every day and commits the result, so the site stays current — AtCoder and LeetCode block browser requests, which is why the data is fetched server-side.
+A GitHub Action (`.github/workflows/update-cp-data.yml`) checks for changes every five minutes. Scheduled runs commit and publish only changed data. The homepage and competitive programming page refresh their statistics every five minutes while visible and on return to the tab. The displayed time tracks the last change.
 
 Notes:
 - **LeetCode daily counts are submissions**, not unique solves — LeetCode doesn't expose per-day solves publicly.
-- **CSES / USACO Guide activity**: the sheet has no dates, so `data/sheet-solved.json` records the day each row is first seen as `Yes` (rows solved before this log existed have no date and don't appear in the heatmap). Since the Action runs once a day at 06:17 UTC, a solve shows on the day of the run that picks it up. Sheet problems you also solved on Codeforces/AtCoder appear under that platform instead.
-- **Sheet ratings fill gaps**: when a platform has no rating for a problem (e.g. Codeforces gym problems), the sheet's "Rating (CF estimate)" is used in the difficulty chart.
-- **"Problems solved"** is de-duplicated across Codeforces, AtCoder, CSES and the USACO Guide sheet by problem link; LeetCode's count is added on top.
+- **Problems solved** counts each linked task once across Codeforces, AtCoder and the spreadsheet. Known LeetCode links are counted through the LeetCode profile total.
 - The spreadsheet must stay shared as "Anyone with the link can view".
+
+### CSES and USACO Guide tracking
+
+For CSES, USACO and other manually tracked judges, set `SOLVE` to `Yes` or `Y` on any one occurrence. The site credits each matching `LINK` across all six tabs. The difficulty chart, activity and overall total count a shared task once.
+
+For Codeforces, AtCoder and LeetCode links, the website uses the configured accounts' accepted problems. Codeforces uses OK submissions, AtCoder uses AC submissions from AtCoder Problems, and LeetCode uses the local per-problem list described below. Platform solves receive curriculum credit even if a cell is blank or marked `Skip`. A spreadsheet mark alone cannot add a solve on these platforms. A delayed acceptance appears with its platform activity when the feed catches up.
+
+Keep `NAME` filled in. If `LINK` is blank, the site uses the tab, category and name as a temporary identifier. Fill in the link to enable matching across tabs. The `Rating (CF estimate)` column accepts values like `1600` and `1,600`. Missing or invalid values count as unrated.
+
+New sheet solves appear in the heatmap and streaks on the first refresh that sees them, using the configured timezone (currently UTC). For exact dates or historical backfill, add an optional `SOLVE DATE` column and enter `YYYY-MM-DD` on solved rows. US dates such as `12/21/2026` also work. The earliest valid date on matching solved rows wins. The first import leaves old undated solves out of the calendar. Clearing all matching Yes entries removes the solve on the next refresh.
+
+If a verified platform problem has no rating, the chart uses the tracking sheet’s estimate when available. The previous activity log in `data/sheet-solved.json` has been migrated into the current cache.
+
+Keep `data/cp-state.json` alongside `data/cp.json`. It stores the solve dates and per-source ratings by hashed problem ID. During an outage the script reuses the affected source's last successful data and updates the rest. The page flags incomplete refreshes. Deleting the state file loses inferred dates.
+
+### Daily spreadsheet reconciliation
+
+The GitHub workflow reads the sheet. A separate local scheduled task runs at 9:30 PM Pacific with access to this checkout and the connected Google Sheets account. Keep the computer available for that task. No Google credentials are stored in the website.
+
+1. `node scripts/sync-cp-sheet.mjs` reads fresh Codeforces and AtCoder submissions and all six tabs. It prints a proposed set of edits and saves comparison history in the ignored `.cp-sync/` folder. Running this command alone does not edit Google Sheets.
+2. For each proposed change, the task reads the native A1:C1 header and A:C on the target row, including formulas and validation. It pipes the resulting Sheets JSON with `spreadsheetId` and `sheets` to `node scripts/sync-cp-sheet.mjs --requests`. This creates a values-only batch for column C. The task applies the batch through the connector and verifies the updated cells.
+3. Accepted submissions set blank or `No` cells to `Yes`. For ordinary public problems, a `Yes` without an acceptance is cleared after matching checks at least 24 hours apart. A failed or incomplete feed suspends edits for that judge and resets the waiting period. Gym, group and EDU problems can receive credit but missing public results never clear them. The task leaves `Skip`, formulas, other judges and other columns alone.
+
+A feed that loses any previously known acceptance is flagged as incomplete. If a judge permanently withdraws a result, inspect the discrepancy before rebuilding the affected cache. Changing an account invalidates its cached results.
 
 ### LeetCode per-problem list (one-time)
 
@@ -42,7 +64,7 @@ node scripts/leetcode-backfill.mjs   # paste your LEETCODE_SESSION cookie at the
 node scripts/fetch-cp-data.mjs
 ```
 
-This writes `data/leetcode-solved.json` (problem names and dates only — the cookie is never saved). From then on the daily Action adds new solves from your public "recent 20 accepted" list. Problems are rated with [zerotrac's contest-problem ratings](https://github.com/zerotrac/leetcode_problem_rating), converted to the Codeforces scale; non-contest problems stay unrated. If you ever solve more than 20 LeetCode problems in one day, re-run the backfill.
+This writes `data/leetcode-solved.json` (problem names and dates only — the cookie is never saved). From then on the Action adds new solves from your public "recent 20 accepted" list. Problems are rated with [zerotrac's contest-problem ratings](https://github.com/zerotrac/leetcode_problem_rating), converted to the Codeforces scale; non-contest problems stay unrated. If you ever solve more than 20 LeetCode problems between successful checks, re-run the backfill.
 
 ### Configure
 
@@ -51,6 +73,7 @@ Edit `config.json`: set your handles, and optionally `timezone` (an IANA name li
 ### Run locally
 
 ```sh
+node --test tests/*.test.mjs      # offline regression tests
 node scripts/fetch-cp-data.mjs     # refresh data/cp.json
 python3 -m http.server 8000        # then open http://localhost:8000
 ```
@@ -64,4 +87,4 @@ python3 -m http.server 8000        # then open http://localhost:8000
 3. Settings → Actions → General → Workflow permissions: **Read and write permissions**.
 4. Actions → *Update data and deploy site* → **Run workflow** once.
 
-After that the workflow runs every day at 06:17 UTC (and on every push): it refreshes `data/`, commits it, and redeploys the site. Note that GitHub pauses scheduled workflows in repos with no activity for 60 days — if that happens you'll get an email, and one click on "Enable workflow" in the Actions tab resumes it.
+GitHub schedules a check every five minutes starting two minutes past the hour. GitHub may delay or skip scheduled runs. Manual runs and pushes to main always deploy. The daily task that edits Google Sheets runs separately.

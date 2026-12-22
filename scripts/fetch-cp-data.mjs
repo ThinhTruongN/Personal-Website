@@ -11,6 +11,10 @@
 // If a platform fails to fetch, its previous data in data/cp.json is kept so a
 // flaky API never wipes the site.
 
+import { sleep, getJSON, getText, loadTabs, fetchCFSubmissions, fetchACSubmissions, validateHistory, sameHandle } from "./cp-sources.mjs";
+import { buildSheet, snapshot, summarize } from "./cp-stats.mjs";
+import { isDeepStrictEqual } from "node:util";
+import { dayIn } from "../assets/js/cp-activity.mjs";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,50 +29,11 @@ const handles = {
 };
 const TZ = config.timezone || "UTC";
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const UA = "personal-website-cp-stats (github actions)";
-
-async function getJSON(url, init = {}) {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      const res = await fetch(url, {
-        ...init,
-        headers: { "User-Agent": UA, "Accept-Encoding": "gzip", ...(init.headers || {}) },
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-      return await res.json();
-    } catch (err) {
-      if (attempt >= 3) throw err;
-      await sleep(2000 * attempt);
-    }
-  }
-}
-
-async function getText(url) {
-  const res = await fetch(url, { headers: { "User-Agent": UA } });
-  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-  return res.text();
-}
-
 // "YYYY-MM-DD" for a unix-seconds timestamp, in the configured timezone.
-const dayFmt = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" });
-const dayOf = (sec) => dayFmt.format(new Date(sec * 1000));
+const dayOf = (sec) => dayIn(TZ, new Date(sec * 1000));
 
 function bump(map, key, n = 1) {
   map[key] = (map[key] || 0) + n;
-}
-
-// Canonical keys so the same problem linked from different places counts once.
-function problemKey(url) {
-  if (!url) return null;
-  let m;
-  if ((m = url.match(/cses\.fi\/problemset\/task\/(\d+)/))) return `cses:${m[1]}`;
-  if ((m = url.match(/codeforces\.com\/(?:contest|gym)\/(\d+)\/problem\/(\w+)/))) return `cf:${m[1]}${m[2]}`;
-  if ((m = url.match(/codeforces\.com\/problemset\/(?:problem|gymProblem)\/(\d+)\/(\w+)/))) return `cf:${m[1]}${m[2]}`;
-  if ((m = url.match(/atcoder\.jp\/contests\/[^/]+\/tasks\/(\w+)/))) return `ac:${m[1]}`;
-  if ((m = url.match(/usaco\.org\/.*cpid=(\d+)/))) return `usaco:${m[1]}`;
-  if ((m = url.match(/leetcode\.(?:com|cn)\/problems\/([\w-]+)/))) return `lc:${m[1]}`;
-  return url.trim().replace(/\/+$/, "");
 }
 
 // ---------------------------------------------------------------- Codeforces
@@ -78,19 +43,7 @@ async function fetchCodeforces(handle) {
   await sleep(2100); // CF asks for at most one call per 2s
   const rating = (await getJSON(`${api}/user.rating?handle=${encodeURIComponent(handle)}`)).result;
   await sleep(2100);
-  const subs = (await getJSON(`${api}/user.status?handle=${encodeURIComponent(handle)}`)).result;
-
-  const firstAC = new Map(); // key -> {t, rating, tags}
-  for (const s of subs) {
-    if (s.verdict !== "OK") continue;
-    const p = s.problem;
-    const key = `cf:${p.contestId ?? p.problemsetName}${p.index}`;
-    const prev = firstAC.get(key);
-    if (!prev || s.creationTimeSeconds < prev.t) {
-      firstAC.set(key, { t: s.creationTimeSeconds, rating: p.rating ?? null, tags: p.tags || [] });
-    }
-  }
-
+  const firstAC = await fetchCFSubmissions(handle);
   const daily = {};
   const byRating = {};
   const tags = {};
@@ -119,7 +72,6 @@ async function fetchCodeforces(handle) {
     solvedByRating: byRating,
     tags,
     daily,
-    _keys: [...firstAC.keys()],
     _rated: [...firstAC].map(([key, v]) => ({ key, rating: v.rating })),
   };
 }
@@ -128,31 +80,17 @@ async function fetchCodeforces(handle) {
 async function fetchAtCoder(handle) {
   const history = await getJSON(`https://atcoder.jp/users/${encodeURIComponent(handle)}/history/json`);
   const rated = history.filter((c) => c.IsRated);
-
-  // Submissions via the community AtCoder Problems API (kenkoooo), 500 per page.
-  const kapi = "https://kenkoooo.com/atcoder/atcoder-api/v3";
-  const firstAC = new Map();
-  let from = 0;
-  for (let page = 0; page < 200; page++) {
-    const batch = await getJSON(`${kapi}/user/submissions?user=${encodeURIComponent(handle)}&from_second=${from}`);
-    for (const s of batch) {
-      if (s.result !== "AC") continue;
-      const key = `ac:${s.problem_id}`;
-      const prev = firstAC.get(key);
-      if (!prev || s.epoch_second < prev) firstAC.set(key, s.epoch_second);
-    }
-    if (batch.length < 500) break;
-    from = Math.max(...batch.map((s) => s.epoch_second)) + 1;
-    await sleep(1100);
-  }
+  const firstAC = await fetchACSubmissions(handle);
 
   const daily = {};
   for (const t of firstAC.values()) bump(daily, dayOf(t));
 
   // Problem difficulties (AtCoder scale) from AtCoder Problems' model, converted
   // to a Codeforces-equivalent estimate.
+  await sleep(1100); // Space requests to AtCoder Problems, including the model download.
   let models = {};
-  try { models = await getJSON("https://kenkoooo.com/atcoder/resources/problem-models.json"); } catch {}
+  try { models = await getJSON("https://kenkoooo.com/atcoder/resources/problem-models.json"); }
+  catch { out.errors.atcoder = "Difficulty estimates unavailable"; }
   const _rated = [...firstAC.keys()].map((key) => ({ key, rating: atcoderToCF(models[key.slice(3)]?.difficulty) }));
 
   const last = rated.at(-1);
@@ -172,7 +110,6 @@ async function fetchAtCoder(handle) {
     })),
     solved: firstAC.size,
     daily,
-    _keys: [...firstAC.keys()],
     _rated,
   };
 }
@@ -287,7 +224,7 @@ async function leetcodeRatedProblems(username) {
       const cols = line.split("\t");
       if (cols[4]) ratings.set(cols[4].trim(), parseFloat(cols[0]));
     }
-  } catch {}
+  } catch { out.errors.leetcode = "Difficulty estimates unavailable"; }
   return [...bySlug.values()].map((p) => ({ key: `lc:${p.slug}`, rating: leetcodeToCF(ratings.get(p.slug)) }));
 }
 
@@ -299,79 +236,39 @@ function leetcodeToCF(r) {
 }
 
 // --------------------------------------------------------------- Spreadsheet
-function parseCSV(text) {
-  const rows = [];
-  let row = [], field = "", quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
-      else if (c === '"') quoted = false;
-      else field += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ",") { row.push(field); field = ""; }
-    else if (c === "\n" || c === "\r") {
-      if (c === "\r" && text[i + 1] === "\n") i++;
-      row.push(field); rows.push(row); row = []; field = "";
-    } else field += c;
-  }
-  if (field || row.length) { row.push(field); rows.push(row); }
-  const [header, ...body] = rows;
-  return body.map((r) => Object.fromEntries(header.map((h, i) => [h.trim(), (r[i] ?? "").trim()])));
-}
-
-async function fetchSheetTab(id, tab) {
-  const url = `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}`;
-  const rows = parseCSV(await getText(url)).filter((r) => r.NAME);
-  const categories = [];
-  const index = new Map();
-  const solvedKeys = [];
-  const solvedIds = []; // every solved row, linked or not — for the activity log
-  const rated = [];
-  for (const r of rows) {
-    const name = r.CATEGORY || "Other";
-    if (!index.has(name)) { index.set(name, { name, solved: 0, total: 0 }); categories.push(index.get(name)); }
-    const c = index.get(name);
-    c.total++;
-    if (/^y(es)?$/i.test(r.SOLVE)) {
-      c.solved++;
-      const key = problemKey(r.LINK);
-      if (key) solvedKeys.push(key);
-      solvedIds.push(key || `${tab}:${r.NAME}`);
-      const n = parseInt(r["Rating (CF estimate)"], 10);
-      rated.push({ key: key || r.NAME, rating: Number.isFinite(n) ? n : null });
-    }
-  }
-  return {
-    name: tab,
-    solved: categories.reduce((a, c) => a + c.solved, 0),
-    total: rows.length,
-    categories,
-    _keys: solvedKeys,
-    _ids: solvedIds,
-    _rated: rated,
-  };
-}
-
 async function fetchSheet() {
-  const { id, cses, usacoGuide } = config.spreadsheet;
-  const csesTab = await fetchSheetTab(id, cses);
-  const tiers = [];
-  for (const tab of usacoGuide) tiers.push(await fetchSheetTab(id, tab));
-  return {
-    _ids: [csesTab, ...tiers].flatMap((t) => t._ids),
-    cses: csesTab,
-    usacoGuide: {
-      solved: tiers.reduce((a, t) => a + t.solved, 0),
-      total: tiers.reduce((a, t) => a + t.total, 0),
-      tiers: tiers.map((t) => ({ ...t, name: t.name.replace(/^USACO\s+/i, "") })),
-    },
-  };
+  const tabs = await loadTabs(config.spreadsheet);
+  return buildSheet(tabs, state.dates, dayOf(Date.parse(out.updatedAt) / 1000), ratings);
 }
 
 // ---------------------------------------------------------------------- main
-let previous = {};
-try { previous = JSON.parse(await readFile(OUT, "utf8")); } catch {}
+async function readOptional(path) {
+  try { return JSON.parse(await readFile(path, "utf8")); }
+  catch (error) {
+    if (error.code === "ENOENT") return {};
+    throw error;
+  }
+}
+const previous = await readOptional(OUT);
+const statePath = OUT.replace(/(\.json)?$/, "-state.json");
+const state = await readOptional(statePath);
+const ratings = state.ratings ??= {};
+// A fallback must belong to the same account and curriculum.
+const newSheet = state.sheetId && state.sheetId !== config.spreadsheet.id;
+let changed = newSheet;
+for (const [name, handle] of Object.entries(handles)) {
+  if (sameHandle(previous[name]?.handle, handle) || (!previous[name] && !ratings[name])) continue;
+  delete previous[name];
+  delete ratings[name];
+  changed = true;
+}
+if (changed) {
+  delete previous.sheet;
+  delete ratings.sheet;
+  delete state.estimates;
+  if (newSheet) delete state.dates;
+}
+state.sheetId = config.spreadsheet.id;
 
 const out = { updatedAt: new Date().toISOString(), timezone: TZ, errors: {} };
 const jobs = {
@@ -380,13 +277,26 @@ const jobs = {
   leetcode: () => fetchLeetCode(handles.leetcode),
   sheet: () => fetchSheet(),
 };
-const keysByPlatform = {};
 
 for (const [name, job] of Object.entries(jobs)) {
-  if (name !== "sheet" && !handles[name]) { out[name] = null; continue; }
+  if (name !== "sheet" && !handles[name]) {
+    out[name] = null;
+    delete ratings[name];
+    continue;
+  }
   try {
     process.stdout.write(`Fetching ${name}… `);
-    out[name] = await job();
+    const { _rated, _dates, _estimates, ...data } = await job();
+    if (name !== "sheet" && !sameHandle(data.handle, handles[name])) throw new Error("Unexpected account");
+    const next = snapshot(_rated, out.errors[name] ? ratings[name] : undefined);
+    if (name === "codeforces" || name === "atcoder") validateHistory(next, ratings[name]);
+    if (name !== "sheet" && data.solved < (previous[name]?.solved ?? 0)) {
+      throw new Error("Incomplete submission history");
+    }
+    ratings[name] = next;
+    if (_dates) state.dates = _dates;
+    if (_estimates) state.estimates = _estimates;
+    out[name] = data;
     console.log("ok");
   } catch (err) {
     console.log(`FAILED: ${err.message}`);
@@ -395,83 +305,14 @@ for (const [name, job] of Object.entries(jobs)) {
   }
 }
 
-// Unique-problem total: union of known problem keys, plus LeetCode's profile count.
-// A sheet row linking to a LeetCode problem already in your LeetCode list is
-// covered by that count, so it isn't added again.
-const keys = new Set();
-const lcKnown = new Set((out.leetcode?._rated || []).map((p) => p.key));
-for (const k of out.codeforces?._keys || []) keys.add(k);
-for (const k of out.atcoder?._keys || []) keys.add(k);
-for (const k of out.sheet?.cses?._keys || []) if (!lcKnown.has(k)) keys.add(k);
-for (const t of out.sheet?.usacoGuide?.tiers || []) for (const k of t._keys || []) if (!lcKnown.has(k)) keys.add(k);
-out.totalSolved = keys.size + (out.leetcode?.solved || 0);
-// A fallback platform has no key list, so the union would undercount — keep the last good total.
-if (Object.keys(out.errors).length && previous.totalSolved > out.totalSolved) out.totalSolved = previous.totalSolved;
-
-// Solved problems bucketed by Codeforces(-equivalent) rating, by source.
-// Each problem counts once: a sheet row linking to a Codeforces/AtCoder problem
-// you've solved there is counted under that platform, not the sheet.
-// LeetCode joins once data/leetcode-solved.json exists (see leetcode-backfill.mjs).
-// When a platform has no rating for a problem (e.g. Codeforces gym problems),
-// the sheet's "Rating (CF estimate)" for the same problem is used instead.
-function ratingDistribution() {
-  const buckets = {}, unrated = {}, seen = new Set();
-  const sheetRated = [
-    ...(out.sheet?.cses?._rated || []),
-    ...(out.sheet?.usacoGuide?.tiers || []).flatMap((t) => t._rated || []),
-  ];
-  const sheetRating = new Map(sheetRated.filter((p) => p.rating != null).map((p) => [p.key, p.rating]));
-  const add = (source, { key, rating }) => {
-    if (seen.has(key)) return;
-    seen.add(key);
-    rating ??= sheetRating.get(key) ?? null;
-    if (rating == null) return bump(unrated, source);
-    const b = String(Math.min(3500, Math.max(800, Math.round(rating / 100) * 100)));
-    bump((buckets[b] ||= {}), source);
-  };
-  for (const p of out.codeforces?._rated || []) add("codeforces", p);
-  for (const p of out.atcoder?._rated || []) add("atcoder", p);
-  for (const p of out.leetcode?._rated || []) add("leetcode", p);
-  for (const p of sheetRated) add("sheet", p);
-  return { buckets, unrated, includesLeetCode: Boolean(out.leetcode?._rated) };
-}
-// A platform that fell back to old data has no problem list — keep the last good chart.
-out.ratingDistribution = !Object.keys(out.errors).length || !previous.ratingDistribution
-  ? ratingDistribution()
-  : previous.ratingDistribution;
-
-// Sheet activity per day. The sheet has no dates, so data/sheet-solved.json
-// remembers when each row was first seen as solved: a row that turns "Yes"
-// gets the date of the run that notices it. Rows already solved when the log
-// was created have no date (null) and don't appear in the heatmap.
-// Problems you also solved on Codeforces/AtCoder are left out here — those
-// platforms already show them on the real day.
-const SHEET_LOG = resolve(ROOT, "data/sheet-solved.json");
-if (out.sheet && !out.errors.sheet) {
-  let log = null;
-  try { log = JSON.parse(await readFile(SHEET_LOG, "utf8")); } catch {}
-  const before = log?.solved || {};
-  const today = dayOf(Date.now() / 1000);
-  const solved = {};
-  for (const id of [...new Set(out.sheet._ids)].sort()) solved[id] = id in before ? before[id] : log ? today : null;
-  await writeFile(SHEET_LOG, JSON.stringify({ solved }, null, 1) + "\n");
-
-  const onPlatform = new Set([...(out.codeforces?._keys || []), ...(out.atcoder?._keys || [])]);
-  const daily = {};
-  for (const [id, d] of Object.entries(solved)) if (d && !onPlatform.has(id)) bump(daily, d);
-  out.sheet.daily = daily;
-}
-
-// Drop the internal key lists before writing.
-const strip = (o) => o && Object.fromEntries(Object.entries(o).filter(([k]) => !["_keys", "_rated", "_ids"].includes(k)));
-for (const p of ["codeforces", "atcoder", "leetcode"]) out[p] = strip(out[p]);
-if (out.sheet) {
-  delete out.sheet._ids;
-  out.sheet.cses = strip(out.sheet.cses);
-  out.sheet.usacoGuide.tiers = out.sheet.usacoGuide.tiers.map(strip);
-}
+Object.assign(out, summarize(out, state, previous));
 if (!Object.keys(out.errors).length) delete out.errors;
 
 await mkdir(dirname(OUT), { recursive: true });
-await writeFile(OUT, JSON.stringify(out, null, 1) + "\n");
-console.log(`Wrote ${OUT} — ${out.totalSolved} unique problems solved.`);
+await writeFile(statePath, JSON.stringify(state, null, 1) + "\n");
+// A poll that only changes the clock should not create a commit or deployment.
+const comparable = JSON.parse(JSON.stringify({ ...out, updatedAt: previous.updatedAt }));
+if (!isDeepStrictEqual(previous, comparable)) {
+  await writeFile(OUT, JSON.stringify(out, null, 1) + "\n");
+}
+console.log(`Checked ${OUT} — ${out.totalSolved} unique problems solved.`);

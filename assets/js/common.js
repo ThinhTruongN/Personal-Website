@@ -7,6 +7,30 @@
   site.esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   site.getJSON = (url) => fetch(url, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
 
+  // Share one cache key per five-minute window across the home page and dashboard.
+  // Background tabs catch up when visible. Keep the previous view on network errors.
+  site.watchStats = (render, onError) => {
+    const interval = 5 * 60 * 1000;
+    let busy = false;
+    async function refresh() {
+      if (document.hidden || busy) return;
+      busy = true;
+      try {
+        const data = await site.getJSON(`data/cp.json?v=${Math.floor(Date.now() / interval)}`);
+        render(data);
+      } catch (error) {
+        console.error("Unable to refresh competitive programming stats", error);
+        onError?.();
+      } finally {
+        busy = false;
+      }
+    }
+    refresh();
+    window.setInterval(refresh, interval);
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("pageshow", event => { if (event.persisted) refresh(); });
+  };
+
   // ---- theme: toggles html[data-theme]; pages redraw on "themechange"
   const toggle = document.getElementById("theme-toggle");
   if (toggle) {

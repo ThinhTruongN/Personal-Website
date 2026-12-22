@@ -314,6 +314,7 @@ ul, ol { margin: 0; }
 
 .filters { display: flex; gap: 8px; flex-wrap: wrap; max-width: 100%; }
 .segmented { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; padding: 2px; gap: 2px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+#heatmap-platforms, #rating-tabs { flex-wrap: wrap; }
 .segmented::-webkit-scrollbar { display: none; }
 .segmented button {
   flex: none; border: 0; background: transparent; color: var(--text-2); font: inherit; font-size: 0.8125rem;

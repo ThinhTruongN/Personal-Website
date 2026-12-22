@@ -29,12 +29,15 @@
   Promise.all([
     getJSON("content/research.json").catch(() => []),
     getJSON("content/projects.json").catch(() => []),
-    getJSON("data/cp.json").catch(() => null),
-  ]).then(([research, projects, cp]) => {
+  ]).then(([research, projects]) => {
     document.getElementById("home-research").innerHTML = research.map((r) =>
       entry({ href: `research.html#${r.id}`, name: r.title, meta: researchMeta(r), desc: r.tagline })).join("");
     document.getElementById("home-projects").innerHTML = projects.map((p) =>
       entry({ href: `projects.html#${p.id}`, name: p.title, meta: p.status || "", desc: p.subtitle })).join("");
-    if (cp) document.getElementById("home-cp").innerHTML = cpLine(cp);
+  });
+  window.site.watchStats(cp => {
+    const el = document.getElementById("home-cp");
+    const line = cpLine(cp);
+    if (el.innerHTML !== line) el.innerHTML = line;
   });
 })();

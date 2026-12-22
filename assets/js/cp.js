@@ -1,16 +1,11 @@
+import { PLATFORMS, ACTIVITY, dayIn, toUTC, addDays, buildActivity, dayTotal, streaks } from "./cp-activity.mjs";
+
 // Competitive-programming section: reads data/cp.json (written by
 // scripts/fetch-cp-data.mjs) and draws tiles, rating charts, the activity
 // heatmap and curriculum progress. Plain SVG, no dependencies.
 (() => {
   "use strict";
 
-  const PLATFORMS = [
-    { id: "codeforces", name: "Codeforces", color: "--cf", unit: "solved" },
-    { id: "atcoder", name: "AtCoder", color: "--ac", unit: "solved" },
-    { id: "leetcode", name: "LeetCode", color: "--lc", unit: "submissions" },
-  ];
-  // Activity also counts CSES / USACO Guide solves logged from the spreadsheet.
-  const ACTIVITY = [...PLATFORMS, { id: "sheet", name: "CSES / USACO", color: "--sheet", unit: "solved" }];
   const $ = (id) => document.getElementById(id);
   const fmt = (n) => (n == null ? "—" : Number(n).toLocaleString("en-US"));
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -18,11 +13,6 @@
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   // ---------------------------------------------------------- date utils
-  // Days are "YYYY-MM-DD" strings; arithmetic happens in UTC so it never drifts.
-  const toUTC = (d) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10));
-  const fromUTC = (ms) => new Date(ms).toISOString().slice(0, 10);
-  const addDays = (d, n) => fromUTC(toUTC(d) + n * 86400000);
-  const todayIn = (tz) => new Intl.DateTimeFormat("en-CA", { timeZone: tz || "UTC", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   const prettyDay = (d) => `${MONTHS[+d.slice(5, 7) - 1]} ${+d.slice(8, 10)}, ${d.slice(0, 4)}`;
   const prettyTime = (sec) => new Date(sec * 1000).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
 
@@ -57,36 +47,6 @@
     return { lo, hi, ticks };
   }
 
-
-  // ---------------------------------------------------------- activity model
-  function buildActivity(data) {
-    const days = {}; // day -> { codeforces, atcoder, leetcode, sheet }
-    for (const p of ACTIVITY) {
-      for (const [d, n] of Object.entries(data[p.id]?.daily || {})) {
-        (days[d] ||= {})[p.id] = n;
-      }
-    }
-    return days;
-  }
-  const dayTotal = (entry, filter) =>
-    !entry ? 0 : filter === "all" ? ACTIVITY.reduce((a, p) => a + (entry[p.id] || 0), 0) : entry[filter] || 0;
-
-  function streaks(days, today) {
-    const active = Object.keys(days).filter((d) => dayTotal(days[d], "all") > 0).sort();
-    if (!active.length) return { current: 0, longest: 0, activeYear: 0 };
-    let longest = 1, run = 1;
-    for (let i = 1; i < active.length; i++) {
-      run = active[i] === addDays(active[i - 1], 1) ? run + 1 : 1;
-      longest = Math.max(longest, run);
-    }
-    // A streak is still alive if you practiced yesterday but not yet today.
-    let current = 0;
-    let d = dayTotal(days[today], "all") > 0 ? today : addDays(today, -1);
-    while (dayTotal(days[d], "all") > 0) { current++; d = addDays(d, -1); }
-    const yearAgo = addDays(today, -364);
-    const activeYear = active.filter((x) => x >= yearAgo && x <= today).length;
-    return { current, longest, activeYear };
-  }
 
   // ---------------------------------------------------------- tiles
   function renderTiles(data, days, today) {
@@ -312,9 +272,10 @@
     el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Activity heatmap: ${activeDays} active days">${months}${dayLabels}${cells}</svg>`;
     el.scrollLeft = el.scrollWidth; // most recent weeks visible on narrow screens
 
+    const label = heat.platform === "all" ? "activity" : ACTIVITY.find((p) => p.id === heat.platform).unit;
     const rangeText = heat.range === "past" ? "in the past 12 months" : `in ${heat.range}`;
     $("heatmap-caption").textContent = `${fmt(activeDays)} active days ${rangeText}`
-      + (["codeforces", "atcoder", "sheet"].includes(heat.platform) ? ` · ${fmt(total)} problems solved` : "");
+      + (label === "solved" ? ` · ${fmt(total)} problems solved` : "");
 
     $("heatmap-legend").innerHTML = `Less ${[0, 1, 2, 3, 4].map((l) => `<i style="background:var(--seq-${l})"></i>`).join("")} More`;
 
@@ -507,7 +468,7 @@
     const un = dist.unrated || {};
     const unratedOther = Object.entries(un).filter(([k]) => k !== "leetcode").reduce((a, [, n]) => a + n, 0);
     $("difficulty-note").textContent =
-      `${fmt(total)} problems. Codeforces uses official problem ratings; CSES & USACO Guide use the estimates from my tracking sheet; `
+      `${fmt(total)} problems. Codeforces uses official ratings when available. The tracking sheet supplies estimates for CSES, USACO Guide and unrated platform problems. `
       + `AtCoder difficulties (from AtCoder Problems) are converted to the Codeforces scale.`
       + (dist.includesLeetCode
         ? ` LeetCode uses zerotrac's contest-problem ratings, converted to the Codeforces scale; ${fmt(un.leetcode || 0)} LeetCode problems that never appeared in a contest have no rating and aren't shown.`
@@ -521,35 +482,48 @@
   }
 
   // ---------------------------------------------------------- boot
-  async function main() {
-    let data;
-    try {
-      data = await (await fetch("data/cp.json", { cache: "no-cache" })).json();
-    } catch {
-      $("cp-tiles").innerHTML = `<p class="placeholder">Couldn't load data/cp.json. Run <code>node scripts/fetch-cp-data.mjs</code>, then serve the folder (e.g. <code>python3 -m http.server</code>).</p>`;
-      return;
-    }
-    const today = todayIn(data.timezone);
-    const days = buildActivity(data);
-    $("cp-updated").textContent = `Updated ${new Date(data.updatedAt).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}`;
+  let data, today, days;
+  const drawRating = () => { renderRatingTabs(data, drawRating); renderRatingChart(data); };
+  const drawHeat = () => { renderHeatmapControls(data, days, drawHeat); renderHeatmap(data, days, today); renderMonthly(days, today); };
+  function drawAll() {
+    if (!data) return;
+    drawRating();
+    drawHeat();
+    renderDifficulty(data);
+  }
 
+  window.site.watchStats(next => {
+    const day = dayIn(next.timezone);
+    const unchanged = data?.updatedAt === next.updatedAt && day === today;
+    data = next;
+    today = day;
+    const stale = ACTIVITY.filter((p) => data.errors?.[p.id]).map((p) => p.name);
+    const time = new Date(data.updatedAt).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
+    $("cp-updated").textContent = stale.length
+      ? `Data as of ${time}. Some data for ${stale.join(", ")} may be outdated or unavailable.`
+      : `Last change ${time}`;
+
+    if (unchanged) return;
+    days = buildActivity(data);
     renderTiles(data, days, today);
     renderPlatforms(data);
+    const expanded = [...document.querySelectorAll("#usaco-progress details")].map(el => el.open);
     renderCurriculum(data);
-
-    const drawRating = () => { renderRatingTabs(data, drawRating); renderRatingChart(data); };
-    const drawHeat = () => { renderHeatmapControls(data, days, drawHeat); renderHeatmap(data, days, today); renderMonthly(days, today); };
-    const drawAll = () => { drawRating(); drawHeat(); renderDifficulty(data); };
+    document.querySelectorAll("#usaco-progress details").forEach((el, i) => { el.open = !!expanded[i]; });
     drawAll();
-    document.addEventListener("themechange", drawAll); // fired by common.js
+  }, () => {
+    $("cp-updated").textContent = data
+      ? "Showing the previous statistics. Retrying automatically."
+      : "Statistics are temporarily unavailable. Retrying automatically.";
+    today = null;
+  });
+  document.addEventListener("themechange", drawAll);
 
-    let w = window.innerWidth, timer;
-    window.addEventListener("resize", () => {
-      if (window.innerWidth === w) return;
-      w = window.innerWidth;
-      clearTimeout(timer);
-      timer = setTimeout(drawAll, 150);
-    });
-  }
-  main();
+  let w = window.innerWidth, timer;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === w) return;
+    w = window.innerWidth;
+    clearTimeout(timer);
+    timer = setTimeout(drawAll, 150);
+  });
 })();
