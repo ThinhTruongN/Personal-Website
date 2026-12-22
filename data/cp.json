@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T05:12:26.600Z",
+ "updatedAt": "2026-12-22T05:15:45.113Z",
  "timezone": "UTC",
  "codeforces": {
   "handle": "NomNomFull",
@@ -1037,7 +1037,7 @@
  "sheet": {
   "cses": {
    "name": "CSES",
-   "solved": 94,
+   "solved": 95,
    "total": 400,
    "categories": [
     {
@@ -1122,7 +1122,7 @@
     },
     {
      "name": "Additional Problems I",
-     "solved": 1,
+     "solved": 2,
      "total": 30
     },
     {
@@ -1133,12 +1133,12 @@
    ]
   },
   "usacoGuide": {
-   "solved": 72,
+   "solved": 121,
    "total": 1496,
    "tiers": [
     {
      "name": "Bronze",
-     "solved": 12,
+     "solved": 14,
      "total": 116,
      "categories": [
       {
@@ -1158,7 +1158,7 @@
       },
       {
        "name": "Complete Search with Recursion",
-       "solved": 2,
+       "solved": 3,
        "total": 8
       },
       {
@@ -1178,7 +1178,7 @@
       },
       {
        "name": "Introduction to Sorting; Introduction to Sets & Maps",
-       "solved": 0,
+       "solved": 1,
        "total": 1
       },
       {
@@ -1225,7 +1225,7 @@
     },
     {
      "name": "Silver",
-     "solved": 14,
+     "solved": 27,
      "total": 265,
      "categories": [
       {
@@ -1235,7 +1235,7 @@
       },
       {
        "name": "More on Prefix Sums",
-       "solved": 0,
+       "solved": 2,
        "total": 16
       },
       {
@@ -1245,7 +1245,7 @@
       },
       {
        "name": "Two Pointers",
-       "solved": 0,
+       "solved": 1,
        "total": 13
       },
       {
@@ -1270,27 +1270,27 @@
       },
       {
        "name": "Greedy Algorithms with Sorting",
-       "solved": 0,
+       "solved": 3,
        "total": 17
       },
       {
        "name": "Priority Queues",
-       "solved": 0,
+       "solved": 1,
        "total": 13
       },
       {
        "name": "Graph Traversal",
-       "solved": 0,
+       "solved": 2,
        "total": 24
       },
       {
        "name": "Flood Fill",
-       "solved": 0,
+       "solved": 1,
        "total": 16
       },
       {
        "name": "Introduction to Tree Algorithms",
-       "solved": 0,
+       "solved": 2,
        "total": 18
       },
       {
@@ -1305,14 +1305,14 @@
       },
       {
        "name": "Additional Practice for USACO Silver",
-       "solved": 1,
+       "solved": 2,
        "total": 69
       }
      ]
     },
     {
      "name": "Gold",
-     "solved": 40,
+     "solved": 66,
      "total": 434,
      "categories": [
       {
@@ -1322,7 +1322,7 @@
       },
       {
        "name": "Modular Arithmetic",
-       "solved": 0,
+       "solved": 1,
        "total": 6
       },
       {
@@ -1352,7 +1352,7 @@
       },
       {
        "name": "Paths on Grids",
-       "solved": 1,
+       "solved": 6,
        "total": 12
       },
       {
@@ -1367,7 +1367,7 @@
       },
       {
        "name": "Bitmask DP",
-       "solved": 0,
+       "solved": 1,
        "total": 20
       },
       {
@@ -1387,22 +1387,22 @@
       },
       {
        "name": "Digit DP",
-       "solved": 0,
+       "solved": 1,
        "total": 7
       },
       {
        "name": "Shortest Paths with Unweighted Edges",
-       "solved": 2,
+       "solved": 6,
        "total": 17
       },
       {
        "name": "Disjoint Set Union",
-       "solved": 0,
+       "solved": 1,
        "total": 17
       },
       {
        "name": "Topological Sort",
-       "solved": 2,
+       "solved": 5,
        "total": 13
       },
       {
@@ -1412,7 +1412,7 @@
       },
       {
        "name": "Minimum Spanning Trees",
-       "solved": 0,
+       "solved": 1,
        "total": 15
       },
       {
@@ -1427,17 +1427,17 @@
       },
       {
        "name": "Sliding Window",
-       "solved": 0,
+       "solved": 1,
        "total": 20
       },
       {
        "name": "Point Update Range Sum",
-       "solved": 0,
+       "solved": 7,
        "total": 17
       },
       {
        "name": "DP on Trees - Introduction",
-       "solved": 0,
+       "solved": 1,
        "total": 21
       },
       {
@@ -1484,12 +1484,12 @@
     },
     {
      "name": "Platinum",
-     "solved": 4,
+     "solved": 11,
      "total": 288,
      "categories": [
       {
        "name": "More Applications of Segment Tree",
-       "solved": 2,
+       "solved": 3,
        "total": 15
       },
       {
@@ -1499,7 +1499,7 @@
       },
       {
        "name": "Range Update Range Query",
-       "solved": 0,
+       "solved": 1,
        "total": 14
       },
       {
@@ -1519,7 +1519,7 @@
       },
       {
        "name": "Divide & Conquer - SRQ",
-       "solved": 0,
+       "solved": 1,
        "total": 7
       },
       {
@@ -1529,7 +1529,7 @@
       },
       {
        "name": "Square Root Decomposition",
-       "solved": 1,
+       "solved": 2,
        "total": 24
       },
       {
@@ -1614,12 +1614,12 @@
       },
       {
        "name": "Geometry Primitives",
-       "solved": 0,
+       "solved": 1,
        "total": 19
       },
       {
        "name": "Sweep Line",
-       "solved": 0,
+       "solved": 1,
        "total": 16
       },
       {
@@ -1654,7 +1654,7 @@
       },
       {
        "name": "(Optional) Bitsets",
-       "solved": 0,
+       "solved": 1,
        "total": 14
       },
       {
@@ -1676,7 +1676,7 @@
     },
     {
      "name": "Advanced",
-     "solved": 2,
+     "solved": 3,
      "total": 393,
      "categories": [
       {
@@ -1791,7 +1791,7 @@
       },
       {
        "name": "DP on Broken Profile",
-       "solved": 0,
+       "solved": 1,
        "total": 5
       },
       {
@@ -1919,12 +1919,11 @@
    ]
   },
   "daily": {
-   "2026-12-22": 2,
-   "2026-12-21": 1,
-   "2026-12-01": 2
+   "2026-12-01": 2,
+   "2026-12-22": 1
   }
  },
- "totalSolved": 1216,
+ "totalSolved": 1214,
  "ratingDistribution": {
   "buckets": {
    "800": {
@@ -1959,12 +1958,12 @@
    "1300": {
     "codeforces": 31,
     "atcoder": 2,
-    "leetcode": 31,
+    "leetcode": 32,
     "sheet": 9
    },
    "1400": {
     "codeforces": 17,
-    "leetcode": 33,
+    "leetcode": 35,
     "sheet": 6
    },
    "1500": {
@@ -1981,7 +1980,7 @@
    },
    "1700": {
     "codeforces": 27,
-    "leetcode": 18,
+    "leetcode": 19,
     "sheet": 10
    },
    "1800": {
@@ -1997,8 +1996,7 @@
    "2000": {
     "codeforces": 17,
     "atcoder": 1,
-    "leetcode": 8,
-    "sheet": 1
+    "leetcode": 8
    },
    "2100": {
     "codeforces": 8,
@@ -2014,7 +2012,7 @@
    "2300": {
     "codeforces": 10,
     "leetcode": 3,
-    "sheet": 2
+    "sheet": 1
    },
    "2400": {
     "codeforces": 5,
@@ -2039,7 +2037,7 @@
    }
   },
   "unrated": {
-   "leetcode": 254
+   "leetcode": 250
   },
   "includesLeetCode": true
  }

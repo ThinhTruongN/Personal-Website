@@ -6,7 +6,7 @@
   <title>Competitive Programming · Thinh Truong Nguyen</title>
   <meta name="description" content="Live competitive programming stats: Codeforces, AtCoder, LeetCode, CSES and USACO Guide.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%231a1a1a'/><text x='16' y='21.5' font-family='system-ui,sans-serif' font-size='14' font-weight='600' fill='white' text-anchor='middle'>TN</text></svg>">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=5min-1">
   <script>
     try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
   </script>
@@ -35,7 +35,7 @@
   <main>
     <section class="page-hero wrap">
       <h1>Competitive programming</h1>
-      <p class="lede">Codeforces, AtCoder, LeetCode, CSES and the USACO Guide, updated daily. <span class="muted small" id="cp-updated"></span></p>
+      <p class="lede">Codeforces, AtCoder, LeetCode, CSES and the USACO Guide, checked every five minutes. <span class="muted small" id="cp-updated" role="status">Loading statistics…</span></p>
     </section>
     <section id="cp" class="section wrap">
 
@@ -68,6 +68,7 @@
         </div>
         <div class="heatmap-scroll" id="heatmap"></div>
         <div class="heatmap-legend muted small" id="heatmap-legend"></div>
+        <p class="footnote muted small">CSES and USACO Guide solves use the recorded date or the day first seen. Earlier undated solves are excluded. Problems also solved on another platform appear under that platform.</p>
         <h4 class="subhead">Active days per month</h4>
         <div class="chart" id="monthly-chart"></div>
       </article>
@@ -119,7 +120,7 @@
     </div>
   </footer>
   <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
-  <script src="assets/js/common.js" defer></script>
-  <script src="assets/js/cp.js" defer></script>
+  <script src="assets/js/common.js?v=5min-1" defer></script>
+  <script type="module" src="assets/js/cp.js?v=5min-1"></script>
 </body>
 </html>
