@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T22:10:53.794Z",
+ "updatedAt": "2026-12-24T23:13:08.726Z",
  "timezone": "UTC",
  "codeforces": {
   "handle": "NomNomFull",
@@ -1039,7 +1039,7 @@
  "sheet": {
   "cses": {
    "name": "CSES",
-   "solved": 96,
+   "solved": 97,
    "total": 400,
    "categories": [
     {
@@ -1124,7 +1124,7 @@
     },
     {
      "name": "Additional Problems I",
-     "solved": 2,
+     "solved": 3,
      "total": 30
     },
     {
@@ -1135,7 +1135,7 @@
    ]
   },
   "usacoGuide": {
-   "solved": 124,
+   "solved": 126,
    "total": 1496,
    "tiers": [
     {
@@ -1314,7 +1314,7 @@
     },
     {
      "name": "Gold",
-     "solved": 69,
+     "solved": 71,
      "total": 434,
      "categories": [
       {
@@ -1394,7 +1394,7 @@
       },
       {
        "name": "Shortest Paths with Unweighted Edges",
-       "solved": 6,
+       "solved": 8,
        "total": 17
       },
       {
@@ -1923,10 +1923,10 @@
   "daily": {
    "2026-12-01": 2,
    "2026-12-22": 1,
-   "2026-12-24": 1
+   "2026-12-24": 3
   }
  },
- "totalSolved": 1217,
+ "totalSolved": 1219,
  "ratingDistribution": {
   "buckets": {
    "800": {
@@ -1967,7 +1967,7 @@
    "1400": {
     "codeforces": 17,
     "leetcode": 35,
-    "sheet": 6
+    "sheet": 7
    },
    "1500": {
     "codeforces": 27,
@@ -1984,7 +1984,7 @@
    "1700": {
     "codeforces": 27,
     "leetcode": 19,
-    "sheet": 10
+    "sheet": 11
    },
    "1800": {
     "codeforces": 18,
