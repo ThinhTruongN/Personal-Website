@@ -1,6 +1,9 @@
 {
- "updatedAt": "2026-12-26T04:22:57.548Z",
+ "updatedAt": "2026-12-26T07:51:06.369Z",
  "timezone": "UTC",
+ "errors": {
+  "leetcode": "Difficulty estimates unavailable"
+ },
  "codeforces": {
   "handle": "NomNomFull",
   "url": "https://codeforces.com/profile/NomNomFull",
@@ -1136,7 +1139,7 @@
    ]
   },
   "usacoGuide": {
-   "solved": 132,
+   "solved": 131,
    "total": 1496,
    "tiers": [
     {
@@ -1315,7 +1318,7 @@
     },
     {
      "name": "Gold",
-     "solved": 76,
+     "solved": 75,
      "total": 434,
      "categories": [
       {
@@ -1400,7 +1403,7 @@
       },
       {
        "name": "Disjoint Set Union",
-       "solved": 6,
+       "solved": 5,
        "total": 17
       },
       {
@@ -1925,10 +1928,10 @@
    "2026-12-01": 2,
    "2026-12-22": 1,
    "2026-12-24": 3,
-   "2026-12-26": 4
+   "2026-12-26": 3
   }
  },
- "totalSolved": 1224,
+ "totalSolved": 1223,
  "ratingDistribution": {
   "buckets": {
    "800": {
@@ -2013,7 +2016,7 @@
     "codeforces": 6,
     "atcoder": 2,
     "leetcode": 6,
-    "sheet": 2
+    "sheet": 1
    },
    "2300": {
     "codeforces": 10,
