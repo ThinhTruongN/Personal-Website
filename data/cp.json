@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T01:46:56.581Z",
+ "updatedAt": "2026-12-26T04:22:57.548Z",
  "timezone": "UTC",
  "codeforces": {
   "handle": "NomNomFull",
@@ -1040,7 +1040,7 @@
  "sheet": {
   "cses": {
    "name": "CSES",
-   "solved": 97,
+   "solved": 98,
    "total": 400,
    "categories": [
     {
@@ -1090,7 +1090,7 @@
     },
     {
      "name": "Advanced Techniques",
-     "solved": 1,
+     "solved": 2,
      "total": 25
     },
     {
@@ -1136,7 +1136,7 @@
    ]
   },
   "usacoGuide": {
-   "solved": 130,
+   "solved": 132,
    "total": 1496,
    "tiers": [
     {
@@ -1315,7 +1315,7 @@
     },
     {
      "name": "Gold",
-     "solved": 74,
+     "solved": 76,
      "total": 434,
      "categories": [
       {
@@ -1400,7 +1400,7 @@
       },
       {
        "name": "Disjoint Set Union",
-       "solved": 4,
+       "solved": 6,
        "total": 17
       },
       {
@@ -1925,10 +1925,10 @@
    "2026-12-01": 2,
    "2026-12-22": 1,
    "2026-12-24": 3,
-   "2026-12-26": 2
+   "2026-12-26": 4
   }
  },
- "totalSolved": 1222,
+ "totalSolved": 1224,
  "ratingDistribution": {
   "buckets": {
    "800": {
@@ -2013,12 +2013,12 @@
     "codeforces": 6,
     "atcoder": 2,
     "leetcode": 6,
-    "sheet": 1
+    "sheet": 2
    },
    "2300": {
     "codeforces": 10,
     "leetcode": 3,
-    "sheet": 1
+    "sheet": 2
    },
    "2400": {
     "codeforces": 5,
