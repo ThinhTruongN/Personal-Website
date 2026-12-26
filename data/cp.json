@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T23:13:08.726Z",
+ "updatedAt": "2026-12-26T01:46:56.581Z",
  "timezone": "UTC",
  "codeforces": {
   "handle": "NomNomFull",
@@ -218,7 +218,7 @@
     "place": 22
    }
   ],
-  "solved": 390,
+  "solved": 391,
   "solvedByRating": {
    "800": 93,
    "900": 19,
@@ -232,7 +232,7 @@
    "1700": 26,
    "1800": 18,
    "1900": 17,
-   "2000": 17,
+   "2000": 18,
    "2100": 8,
    "2200": 6,
    "2300": 10,
@@ -243,11 +243,15 @@
    "unrated": 2
   },
   "tags": {
+   "2-sat": 3,
+   "dfs and similar": 27,
+   "dsu": 14,
+   "graph matchings": 3,
+   "greedy": 177,
    "binary search": 53,
    "bitmasks": 24,
    "data structures": 58,
    "dp": 83,
-   "greedy": 176,
    "math": 142,
    "constructive algorithms": 82,
    "interactive": 6,
@@ -256,31 +260,28 @@
    "implementation": 99,
    "geometry": 4,
    "brute force": 70,
-   "dsu": 13,
    "two pointers": 36,
    "graphs": 19,
    "expression parsing": 2,
    "combinatorics": 14,
    "divide and conquer": 9,
-   "dfs and similar": 26,
    "trees": 22,
    "games": 13,
    "shortest paths": 4,
    "hashing": 6,
    "number theory": 36,
-   "2-sat": 2,
    "schedules": 4,
    "chinese remainder theorem": 2,
    "probabilities": 1,
    "*special": 4,
    "string suffix structures": 4,
    "matrices": 1,
-   "graph matchings": 2,
    "ternary search": 1,
    "fft": 2,
    "flows": 2
   },
   "daily": {
+   "2026-12-26": 1,
    "2026-12-21": 1,
    "2026-12-03": 2,
    "2026-12-01": 2,
@@ -1135,7 +1136,7 @@
    ]
   },
   "usacoGuide": {
-   "solved": 126,
+   "solved": 130,
    "total": 1496,
    "tiers": [
     {
@@ -1227,7 +1228,7 @@
     },
     {
      "name": "Silver",
-     "solved": 27,
+     "solved": 28,
      "total": 265,
      "categories": [
       {
@@ -1282,7 +1283,7 @@
       },
       {
        "name": "Graph Traversal",
-       "solved": 2,
+       "solved": 3,
        "total": 24
       },
       {
@@ -1314,7 +1315,7 @@
     },
     {
      "name": "Gold",
-     "solved": 71,
+     "solved": 74,
      "total": 434,
      "categories": [
       {
@@ -1399,7 +1400,7 @@
       },
       {
        "name": "Disjoint Set Union",
-       "solved": 1,
+       "solved": 4,
        "total": 17
       },
       {
@@ -1923,10 +1924,11 @@
   "daily": {
    "2026-12-01": 2,
    "2026-12-22": 1,
-   "2026-12-24": 3
+   "2026-12-24": 3,
+   "2026-12-26": 2
   }
  },
- "totalSolved": 1219,
+ "totalSolved": 1222,
  "ratingDistribution": {
   "buckets": {
    "800": {
@@ -1973,7 +1975,7 @@
     "codeforces": 27,
     "atcoder": 1,
     "leetcode": 33,
-    "sheet": 7
+    "sheet": 8
    },
    "1600": {
     "codeforces": 25,
@@ -1989,7 +1991,7 @@
    "1800": {
     "codeforces": 18,
     "leetcode": 15,
-    "sheet": 11
+    "sheet": 12
    },
    "1900": {
     "codeforces": 17,
@@ -1998,7 +2000,7 @@
     "sheet": 9
    },
    "2000": {
-    "codeforces": 17,
+    "codeforces": 18,
     "atcoder": 1,
     "leetcode": 8
    },
