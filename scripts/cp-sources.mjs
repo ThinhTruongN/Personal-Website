@@ -1,7 +1,9 @@
-import { parseCSV } from "./cp-stats.mjs";
+import { parseCSV } from "./cp-model.mjs";
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const UA = "personal-website-cp-stats (github actions)";
+const browser = typeof window !== "undefined";
+const headers = browser ? {} : { "User-Agent": UA };
 
 export async function getJSON(url, init = {}) {
   for (let attempt = 1; ; attempt++) {
@@ -9,19 +11,20 @@ export async function getJSON(url, init = {}) {
       const res = await fetch(url, {
         signal: AbortSignal.timeout(30000),
         ...init,
-        headers: { "User-Agent": UA, "Accept-Encoding": "gzip", ...(init.headers || {}) },
+        cache: "no-store",
+        headers: { ...headers, ...(init.headers || {}) },
       });
       if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
       return await res.json();
     } catch (err) {
-      if (attempt >= 3) throw err;
+      if (browser || attempt >= 3) throw err;
       await sleep(2000 * attempt);
     }
   }
 }
 
 export async function getText(url) {
-  const res = await fetch(url, { signal: AbortSignal.timeout(30000), headers: { "User-Agent": UA } });
+  const res = await fetch(url, { signal: AbortSignal.timeout(30000), cache: "no-store", headers });
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
   return res.text();
 }

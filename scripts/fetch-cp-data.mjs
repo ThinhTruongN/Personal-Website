@@ -11,7 +11,8 @@
 // If a platform fails to fetch, its previous data in data/cp.json is kept so a
 // flaky API never wipes the site.
 
-import { sleep, getJSON, getText, loadTabs, fetchCFSubmissions, fetchACSubmissions, validateHistory, sameHandle } from "./cp-sources.mjs";
+import { sleep, getJSON, getText, loadTabs, validateHistory, sameHandle } from "./cp-sources.mjs";
+import { fetchCodeforces, fetchAtCoder } from "./cp-platforms.mjs";
 import { buildSheet, snapshot, summarize } from "./cp-stats.mjs";
 import { isDeepStrictEqual } from "node:util";
 import { dayIn } from "../assets/js/cp-activity.mjs";
@@ -34,96 +35,6 @@ const dayOf = (sec) => dayIn(TZ, new Date(sec * 1000));
 
 function bump(map, key, n = 1) {
   map[key] = (map[key] || 0) + n;
-}
-
-// ---------------------------------------------------------------- Codeforces
-async function fetchCodeforces(handle) {
-  const api = "https://codeforces.com/api";
-  const [info] = (await getJSON(`${api}/user.info?handles=${encodeURIComponent(handle)}`)).result;
-  await sleep(2100); // CF asks for at most one call per 2s
-  const rating = (await getJSON(`${api}/user.rating?handle=${encodeURIComponent(handle)}`)).result;
-  await sleep(2100);
-  const firstAC = await fetchCFSubmissions(handle);
-  const daily = {};
-  const byRating = {};
-  const tags = {};
-  for (const { t, rating: r, tags: tg } of firstAC.values()) {
-    bump(daily, dayOf(t));
-    bump(byRating, r ? String(r) : "unrated");
-    for (const x of tg) bump(tags, x);
-  }
-
-  return {
-    handle: info.handle,
-    url: `https://codeforces.com/profile/${info.handle}`,
-    rating: info.rating ?? null,
-    maxRating: info.maxRating ?? null,
-    rank: info.rank ?? "unrated",
-    maxRank: info.maxRank ?? "unrated",
-    contests: rating.map((c) => ({
-      name: c.contestName,
-      url: `https://codeforces.com/contest/${c.contestId}`,
-      t: c.ratingUpdateTimeSeconds,
-      rating: c.newRating,
-      delta: c.newRating - c.oldRating,
-      place: c.rank,
-    })),
-    solved: firstAC.size,
-    solvedByRating: byRating,
-    tags,
-    daily,
-    _rated: [...firstAC].map(([key, v]) => ({ key, rating: v.rating })),
-  };
-}
-
-// ------------------------------------------------------------------- AtCoder
-async function fetchAtCoder(handle) {
-  const history = await getJSON(`https://atcoder.jp/users/${encodeURIComponent(handle)}/history/json`);
-  const rated = history.filter((c) => c.IsRated);
-  const firstAC = await fetchACSubmissions(handle);
-
-  const daily = {};
-  for (const t of firstAC.values()) bump(daily, dayOf(t));
-
-  // Problem difficulties (AtCoder scale) from AtCoder Problems' model, converted
-  // to a Codeforces-equivalent estimate.
-  await sleep(1100); // Space requests to AtCoder Problems, including the model download.
-  let models = {};
-  try { models = await getJSON("https://kenkoooo.com/atcoder/resources/problem-models.json"); }
-  catch { out.errors.atcoder = "Difficulty estimates unavailable"; }
-  const _rated = [...firstAC.keys()].map((key) => ({ key, rating: atcoderToCF(models[key.slice(3)]?.difficulty) }));
-
-  const last = rated.at(-1);
-  return {
-    handle,
-    url: `https://atcoder.jp/users/${handle}`,
-    rating: last ? last.NewRating : null,
-    maxRating: rated.length ? Math.max(...rated.map((c) => c.NewRating)) : null,
-    contests: rated.map((c) => ({
-      name: c.ContestNameEn || c.ContestName,
-      url: `https://atcoder.jp/contests/${c.ContestScreenName.split(".")[0]}`,
-      t: Math.floor(new Date(c.EndTime).getTime() / 1000),
-      rating: c.NewRating,
-      delta: c.NewRating - c.OldRating,
-      performance: c.Performance,
-      place: c.Place,
-    })),
-    solved: firstAC.size,
-    daily,
-    _rated,
-  };
-}
-
-// AtCoder difficulty -> Codeforces-equivalent rating (rough estimate).
-// Low difficulties are first un-clipped the way AtCoder Problems displays them,
-// then mapped linearly: CF ≈ 0.85 × AtCoder + 550 (AtCoder green 800 ≈ CF 1200,
-// blue 1600 ≈ CF 1900, yellow 2000 ≈ CF 2250, orange 2400 ≈ CF 2600), since
-// AtCoder's scale sits a few hundred points below Codeforces at the high end.
-// Clamped to CF's 800–3500 range.
-function atcoderToCF(d) {
-  if (d == null) return null;
-  if (d < 400) d = 400 / Math.exp((400 - d) / 400);
-  return Math.min(3500, Math.max(800, Math.round((0.85 * d + 550) / 100) * 100));
 }
 
 // ------------------------------------------------------------------ LeetCode
@@ -272,8 +183,8 @@ state.sheetId = config.spreadsheet.id;
 
 const out = { updatedAt: new Date().toISOString(), timezone: TZ, errors: {} };
 const jobs = {
-  codeforces: () => fetchCodeforces(handles.codeforces),
-  atcoder: () => fetchAtCoder(handles.atcoder),
+  codeforces: () => fetchCodeforces(handles.codeforces, TZ),
+  atcoder: () => fetchAtCoder(handles.atcoder, TZ),
   leetcode: () => fetchLeetCode(handles.leetcode),
   sheet: () => fetchSheet(),
 };
@@ -286,7 +197,8 @@ for (const [name, job] of Object.entries(jobs)) {
   }
   try {
     process.stdout.write(`Fetching ${name}… `);
-    const { _rated, _dates, _estimates, ...data } = await job();
+    const { _rated, _dates, _estimates, _warning, ...data } = await job();
+    if (_warning) out.errors[name] = _warning;
     if (name !== "sheet" && !sameHandle(data.handle, handles[name])) throw new Error("Unexpected account");
     const next = snapshot(_rated, out.errors[name] ? ratings[name] : undefined);
     if (name === "codeforces" || name === "atcoder") validateHistory(next, ratings[name]);

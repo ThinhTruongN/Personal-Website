@@ -482,7 +482,7 @@ import { PLATFORMS, ACTIVITY, dayIn, toUTC, addDays, buildActivity, dayTotal, st
   }
 
   // ---------------------------------------------------------- boot
-  let data, today, days;
+  let data, today, days, lastStats;
   const drawRating = () => { renderRatingTabs(data, drawRating); renderRatingChart(data); };
   const drawHeat = () => { renderHeatmapControls(data, days, drawHeat); renderHeatmap(data, days, today); renderMonthly(days, today); };
   function drawAll() {
@@ -492,16 +492,19 @@ import { PLATFORMS, ACTIVITY, dayIn, toUTC, addDays, buildActivity, dayTotal, st
     renderDifficulty(data);
   }
 
-  window.site.watchStats(next => {
+  window.site.watchStats((next, checkedAt) => {
     const day = dayIn(next.timezone);
-    const unchanged = data?.updatedAt === next.updatedAt && day === today;
+    const stats = JSON.stringify(next);
+    const unchanged = stats === lastStats && day === today;
+    lastStats = stats;
     data = next;
     today = day;
     const stale = ACTIVITY.filter((p) => data.errors?.[p.id]).map((p) => p.name);
-    const time = new Date(data.updatedAt).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
-    $("cp-updated").textContent = stale.length
-      ? `Data as of ${time}. Some data for ${stale.join(", ")} may be outdated or unavailable.`
-      : `Last change ${time}`;
+    const formatTime = date => date.toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
+    const published = formatTime(new Date(data.updatedAt));
+    const status = checkedAt ? `Last checked ${formatTime(checkedAt)}.` : "Checking for updates…";
+    const warning = stale.length ? ` Some data for ${stale.join(", ")} may be outdated or unavailable.` : "";
+    $("cp-updated").textContent = `${status} Last published change ${published}.${warning}`;
 
     if (unchanged) return;
     days = buildActivity(data);

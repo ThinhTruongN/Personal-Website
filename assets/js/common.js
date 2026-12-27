@@ -12,12 +12,21 @@
   site.watchStats = (render, onError) => {
     const interval = 5 * 60 * 1000;
     let busy = false;
+    let previous;
     async function refresh() {
       if (document.hidden || busy) return;
       busy = true;
       try {
-        const data = await site.getJSON(`data/cp.json?v=${Math.floor(Date.now() / interval)}`);
-        render(data);
+        const version = Math.floor(Date.now() / interval);
+        const published = await site.getJSON(`data/cp.json?v=${version}`);
+        if (!previous) render(published);
+        const [{ refreshLive }, cache, config] = await Promise.all([
+          import("./cp-live.mjs"),
+          site.getJSON(`data/cp-state.json?v=${version}`),
+          site.config.then(config => config.spreadsheet ? config : site.getJSON("config.json")),
+        ]);
+        previous = await refreshLive(published, cache, config, previous);
+        render(previous.data, new Date());
       } catch (error) {
         console.error("Unable to refresh competitive programming stats", error);
         onError?.();

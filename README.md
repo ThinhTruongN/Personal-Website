@@ -24,7 +24,9 @@ To add a project or paper, add an entry to the JSON file — no code changes nee
 | LeetCode | contest rating history, solved by difficulty, submissions per day | `leetcode.com/graphql` |
 | Google Sheet | CSES and USACO Guide curriculum progress | public CSV export |
 
-A GitHub Action (`.github/workflows/update-cp-data.yml`) checks for changes every five minutes. Scheduled runs commit and publish only changed data. The homepage and competitive programming page refresh their statistics every five minutes while visible and on return to the tab. The displayed time tracks the last change.
+The homepage and competitive programming page show the published snapshot first. While visible, they check Codeforces, AtCoder Problems and the public spreadsheet every five minutes and on return to the tab. Each check uses the same counting rules as the GitHub Action. LeetCode and AtCoder contest history come from the published snapshot because those APIs require a server-side request. The dashboard shows the last browser check and the last published change.
+
+Live checks use Web Crypto, available on HTTPS and localhost. A new undated sheet solve gets a provisional date when the browser first sees it. The next published snapshot supplies the shared date.
 
 Notes:
 - **LeetCode daily counts are submissions**, not unique solves — LeetCode doesn't expose per-day solves publicly.
@@ -87,4 +89,4 @@ python3 -m http.server 8000        # then open http://localhost:8000
 3. Settings → Actions → General → Workflow permissions: **Read and write permissions**.
 4. Actions → *Update data and deploy site* → **Run workflow** once.
 
-GitHub schedules a check every five minutes starting two minutes past the hour. GitHub may delay or skip scheduled runs. Manual runs and pushes to main always deploy. The daily task that edits Google Sheets runs separately.
+GitHub schedules a check every five minutes starting two minutes past the hour. GitHub may delay or skip scheduled runs. Scheduled runs commit and publish only changed data. Manual runs and pushes to main always deploy. The daily task that edits Google Sheets runs separately.
