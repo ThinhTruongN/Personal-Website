@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T18:34:30.300Z",
+ "updatedAt": "2026-12-28T03:15:51.050Z",
  "timezone": "UTC",
  "codeforces": {
   "handle": "NomNomFull",
@@ -218,7 +218,7 @@
     "place": 22
    }
   ],
-  "solved": 391,
+  "solved": 392,
   "solvedByRating": {
    "800": 93,
    "900": 19,
@@ -232,7 +232,7 @@
    "1700": 26,
    "1800": 18,
    "1900": 17,
-   "2000": 18,
+   "2000": 19,
    "2100": 8,
    "2200": 6,
    "2300": 10,
@@ -243,8 +243,10 @@
    "unrated": 2
   },
   "tags": {
+   "constructive algorithms": 83,
+   "dfs and similar": 28,
+   "graphs": 20,
    "2-sat": 3,
-   "dfs and similar": 27,
    "dsu": 14,
    "graph matchings": 3,
    "greedy": 177,
@@ -253,7 +255,6 @@
    "data structures": 58,
    "dp": 83,
    "math": 142,
-   "constructive algorithms": 82,
    "interactive": 6,
    "sortings": 48,
    "strings": 29,
@@ -261,7 +262,6 @@
    "geometry": 4,
    "brute force": 70,
    "two pointers": 36,
-   "graphs": 19,
    "expression parsing": 2,
    "combinatorics": 14,
    "divide and conquer": 9,
@@ -281,6 +281,7 @@
    "flows": 2
   },
   "daily": {
+   "2026-12-28": 1,
    "2026-12-26": 1,
    "2026-12-21": 1,
    "2026-12-03": 2,
@@ -1136,7 +1137,7 @@
    ]
   },
   "usacoGuide": {
-   "solved": 139,
+   "solved": 140,
    "total": 1496,
    "tiers": [
     {
@@ -1315,7 +1316,7 @@
     },
     {
      "name": "Gold",
-     "solved": 83,
+     "solved": 84,
      "total": 434,
      "categories": [
       {
@@ -1405,7 +1406,7 @@
       },
       {
        "name": "Topological Sort",
-       "solved": 10,
+       "solved": 11,
        "total": 13
       },
       {
@@ -1929,7 +1930,7 @@
    "2026-12-27": 5
   }
  },
- "totalSolved": 1231,
+ "totalSolved": 1232,
  "ratingDistribution": {
   "buckets": {
    "800": {
@@ -2001,7 +2002,7 @@
     "sheet": 10
    },
    "2000": {
-    "codeforces": 18,
+    "codeforces": 19,
     "atcoder": 1,
     "leetcode": 8
    },
