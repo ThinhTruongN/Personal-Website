@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-28T03:15:51.050Z",
+ "updatedAt": "2026-12-28T19:34:26.407Z",
  "timezone": "UTC",
  "codeforces": {
   "handle": "NomNomFull",
@@ -1041,7 +1041,7 @@
  "sheet": {
   "cses": {
    "name": "CSES",
-   "solved": 100,
+   "solved": 99,
    "total": 400,
    "categories": [
     {
@@ -1116,7 +1116,7 @@
     },
     {
      "name": "Advanced Graph Problems",
-     "solved": 6,
+     "solved": 5,
      "total": 28
     },
     {
@@ -1137,7 +1137,7 @@
    ]
   },
   "usacoGuide": {
-   "solved": 140,
+   "solved": 138,
    "total": 1496,
    "tiers": [
     {
@@ -1316,7 +1316,7 @@
     },
     {
      "name": "Gold",
-     "solved": 84,
+     "solved": 82,
      "total": 434,
      "categories": [
       {
@@ -1406,7 +1406,7 @@
       },
       {
        "name": "Topological Sort",
-       "solved": 11,
+       "solved": 9,
        "total": 13
       },
       {
@@ -1927,10 +1927,10 @@
    "2026-12-22": 1,
    "2026-12-24": 3,
    "2026-12-26": 6,
-   "2026-12-27": 5
+   "2026-12-27": 3
   }
  },
- "totalSolved": 1232,
+ "totalSolved": 1230,
  "ratingDistribution": {
   "buckets": {
    "800": {
@@ -1993,13 +1993,13 @@
    "1800": {
     "codeforces": 18,
     "leetcode": 15,
-    "sheet": 13
+    "sheet": 12
    },
    "1900": {
     "codeforces": 17,
     "atcoder": 1,
     "leetcode": 5,
-    "sheet": 10
+    "sheet": 9
    },
    "2000": {
     "codeforces": 19,
