@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-28T19:34:26.407Z",
+ "updatedAt": "2026-12-29T04:01:55.662Z",
  "timezone": "UTC",
  "codeforces": {
   "handle": "NomNomFull",
@@ -218,7 +218,7 @@
     "place": 22
    }
   ],
-  "solved": 392,
+  "solved": 393,
   "solvedByRating": {
    "800": 93,
    "900": 19,
@@ -234,7 +234,7 @@
    "1900": 17,
    "2000": 19,
    "2100": 8,
-   "2200": 6,
+   "2200": 7,
    "2300": 10,
    "2400": 5,
    "2700": 1,
@@ -243,6 +243,11 @@
    "unrated": 2
   },
   "tags": {
+   "data structures": 59,
+   "dp": 84,
+   "implementation": 100,
+   "shortest paths": 5,
+   "two pointers": 37,
    "constructive algorithms": 83,
    "dfs and similar": 28,
    "graphs": 20,
@@ -252,22 +257,17 @@
    "greedy": 177,
    "binary search": 53,
    "bitmasks": 24,
-   "data structures": 58,
-   "dp": 83,
    "math": 142,
    "interactive": 6,
    "sortings": 48,
    "strings": 29,
-   "implementation": 99,
    "geometry": 4,
    "brute force": 70,
-   "two pointers": 36,
    "expression parsing": 2,
    "combinatorics": 14,
    "divide and conquer": 9,
    "trees": 22,
    "games": 13,
-   "shortest paths": 4,
    "hashing": 6,
    "number theory": 36,
    "schedules": 4,
@@ -281,6 +281,7 @@
    "flows": 2
   },
   "daily": {
+   "2026-12-29": 1,
    "2026-12-28": 1,
    "2026-12-26": 1,
    "2026-12-21": 1,
@@ -1041,7 +1042,7 @@
  "sheet": {
   "cses": {
    "name": "CSES",
-   "solved": 99,
+   "solved": 102,
    "total": 400,
    "categories": [
     {
@@ -1061,7 +1062,7 @@
     },
     {
      "name": "Graph Algorithms",
-     "solved": 14,
+     "solved": 17,
      "total": 36
     },
     {
@@ -1137,7 +1138,7 @@
    ]
   },
   "usacoGuide": {
-   "solved": 138,
+   "solved": 142,
    "total": 1496,
    "tiers": [
     {
@@ -1316,7 +1317,7 @@
     },
     {
      "name": "Gold",
-     "solved": 82,
+     "solved": 86,
      "total": 434,
      "categories": [
       {
@@ -1411,7 +1412,7 @@
       },
       {
        "name": "Shortest Paths with Non-Negative Edge Weights",
-       "solved": 0,
+       "solved": 4,
        "total": 19
       },
       {
@@ -1927,10 +1928,11 @@
    "2026-12-22": 1,
    "2026-12-24": 3,
    "2026-12-26": 6,
-   "2026-12-27": 3
+   "2026-12-27": 3,
+   "2026-12-29": 3
   }
  },
- "totalSolved": 1230,
+ "totalSolved": 1234,
  "ratingDistribution": {
   "buckets": {
    "800": {
@@ -1966,7 +1968,7 @@
     "codeforces": 31,
     "atcoder": 2,
     "leetcode": 32,
-    "sheet": 9
+    "sheet": 10
    },
    "1400": {
     "codeforces": 17,
@@ -1977,13 +1979,13 @@
     "codeforces": 27,
     "atcoder": 1,
     "leetcode": 33,
-    "sheet": 8
+    "sheet": 9
    },
    "1600": {
     "codeforces": 25,
     "atcoder": 2,
     "leetcode": 16,
-    "sheet": 11
+    "sheet": 12
    },
    "1700": {
     "codeforces": 27,
@@ -2012,7 +2014,7 @@
     "sheet": 1
    },
    "2200": {
-    "codeforces": 6,
+    "codeforces": 7,
     "atcoder": 2,
     "leetcode": 6,
     "sheet": 2
