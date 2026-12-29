@@ -1,11 +1,11 @@
 {
- "updatedAt": "2026-12-29T04:01:55.662Z",
+ "updatedAt": "2026-12-29T20:11:57.995Z",
  "timezone": "UTC",
  "codeforces": {
   "handle": "NomNomFull",
   "url": "https://codeforces.com/profile/NomNomFull",
-  "rating": 2195,
-  "maxRating": 2195,
+  "rating": 2222,
+  "maxRating": 2222,
   "rank": "master",
   "maxRank": "master",
   "contests": [
@@ -216,19 +216,27 @@
     "rating": 2195,
     "delta": 105,
     "place": 22
+   },
+   {
+    "name": "Good Bye 2026",
+    "url": "https://codeforces.com/contest/2301",
+    "t": 1798565700,
+    "rating": 2222,
+    "delta": 27,
+    "place": 327
    }
   ],
-  "solved": 393,
+  "solved": 399,
   "solvedByRating": {
-   "800": 93,
+   "800": 95,
    "900": 19,
    "1000": 23,
    "1100": 19,
-   "1200": 25,
-   "1300": 31,
+   "1200": 26,
+   "1300": 32,
    "1400": 17,
    "1500": 27,
-   "1600": 24,
+   "1600": 25,
    "1700": 26,
    "1800": 18,
    "1900": 17,
@@ -237,37 +245,37 @@
    "2200": 7,
    "2300": 10,
    "2400": 5,
-   "2700": 1,
+   "2700": 2,
    "2800": 1,
    "3000": 1,
    "unrated": 2
   },
   "tags": {
-   "data structures": 59,
-   "dp": 84,
+   "data structures": 60,
+   "dp": 85,
+   "graphs": 21,
+   "shortest paths": 6,
+   "brute force": 72,
+   "math": 143,
+   "games": 14,
+   "binary search": 54,
+   "divide and conquer": 10,
+   "2-sat": 4,
+   "graph matchings": 4,
+   "greedy": 178,
+   "sortings": 49,
    "implementation": 100,
-   "shortest paths": 5,
    "two pointers": 37,
    "constructive algorithms": 83,
    "dfs and similar": 28,
-   "graphs": 20,
-   "2-sat": 3,
    "dsu": 14,
-   "graph matchings": 3,
-   "greedy": 177,
-   "binary search": 53,
    "bitmasks": 24,
-   "math": 142,
    "interactive": 6,
-   "sortings": 48,
    "strings": 29,
    "geometry": 4,
-   "brute force": 70,
    "expression parsing": 2,
    "combinatorics": 14,
-   "divide and conquer": 9,
    "trees": 22,
-   "games": 13,
    "hashing": 6,
    "number theory": 36,
    "schedules": 4,
@@ -281,7 +289,7 @@
    "flows": 2
   },
   "daily": {
-   "2026-12-29": 1,
+   "2026-12-29": 7,
    "2026-12-28": 1,
    "2026-12-26": 1,
    "2026-12-21": 1,
@@ -1932,11 +1940,11 @@
    "2026-12-29": 3
   }
  },
- "totalSolved": 1234,
+ "totalSolved": 1240,
  "ratingDistribution": {
   "buckets": {
    "800": {
-    "codeforces": 93,
+    "codeforces": 95,
     "atcoder": 10,
     "leetcode": 81,
     "sheet": 9
@@ -1959,13 +1967,13 @@
     "sheet": 13
    },
    "1200": {
-    "codeforces": 25,
+    "codeforces": 26,
     "atcoder": 1,
     "leetcode": 24,
     "sheet": 13
    },
    "1300": {
-    "codeforces": 31,
+    "codeforces": 32,
     "atcoder": 2,
     "leetcode": 32,
     "sheet": 10
@@ -1982,7 +1990,7 @@
     "sheet": 9
    },
    "1600": {
-    "codeforces": 25,
+    "codeforces": 26,
     "atcoder": 2,
     "leetcode": 16,
     "sheet": 12
@@ -2036,7 +2044,7 @@
     "atcoder": 2
    },
    "2700": {
-    "codeforces": 1,
+    "codeforces": 2,
     "leetcode": 2
    },
    "2800": {
