@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-29T20:11:57.995Z",
+ "updatedAt": "2026-12-30T01:21:09.958Z",
  "timezone": "UTC",
  "codeforces": {
   "handle": "NomNomFull",
@@ -257,19 +257,19 @@
    "shortest paths": 6,
    "brute force": 72,
    "math": 143,
+   "sortings": 50,
    "games": 14,
    "binary search": 54,
+   "bitmasks": 25,
    "divide and conquer": 10,
    "2-sat": 4,
-   "graph matchings": 4,
    "greedy": 178,
-   "sortings": 49,
    "implementation": 100,
    "two pointers": 37,
    "constructive algorithms": 83,
    "dfs and similar": 28,
    "dsu": 14,
-   "bitmasks": 24,
+   "graph matchings": 3,
    "interactive": 6,
    "strings": 29,
    "geometry": 4,
@@ -1050,7 +1050,7 @@
  "sheet": {
   "cses": {
    "name": "CSES",
-   "solved": 102,
+   "solved": 103,
    "total": 400,
    "categories": [
     {
@@ -1070,7 +1070,7 @@
     },
     {
      "name": "Graph Algorithms",
-     "solved": 17,
+     "solved": 18,
      "total": 36
     },
     {
@@ -1146,7 +1146,7 @@
    ]
   },
   "usacoGuide": {
-   "solved": 142,
+   "solved": 143,
    "total": 1496,
    "tiers": [
     {
@@ -1325,7 +1325,7 @@
     },
     {
      "name": "Gold",
-     "solved": 86,
+     "solved": 87,
      "total": 434,
      "categories": [
       {
@@ -1420,7 +1420,7 @@
       },
       {
        "name": "Shortest Paths with Non-Negative Edge Weights",
-       "solved": 4,
+       "solved": 5,
        "total": 19
       },
       {
@@ -1937,10 +1937,11 @@
    "2026-12-24": 3,
    "2026-12-26": 6,
    "2026-12-27": 3,
-   "2026-12-29": 3
+   "2026-12-29": 3,
+   "2026-12-30": 1
   }
  },
- "totalSolved": 1240,
+ "totalSolved": 1241,
  "ratingDistribution": {
   "buckets": {
    "800": {
@@ -2014,7 +2015,8 @@
    "2000": {
     "codeforces": 19,
     "atcoder": 1,
-    "leetcode": 8
+    "leetcode": 8,
+    "sheet": 1
    },
    "2100": {
     "codeforces": 8,
