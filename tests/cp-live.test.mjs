@@ -3,6 +3,20 @@ import assert from "node:assert/strict";
 import { refreshLive } from "../assets/js/cp-live.mjs";
 import { dayIn } from "../assets/js/cp-activity.mjs";
 import { snapshot } from "../scripts/cp-stats.mjs";
+import { fetchCFSubmissions } from "../scripts/cp-sources.mjs";
+
+test("Codeforces accepts a configured former handle and rejects unrelated submissions", async t => {
+  const submission = handle => ({
+    author: { members: [{ handle }] }, creationTimeSeconds: 1710000000,
+    problem: { contestId: 279, index: "B" }, verdict: "OK",
+  });
+  let rows = [submission("old"), submission("new")];
+  t.mock.method(globalThis, "fetch", async () => Response.json({ result: rows }));
+  const solves = await fetchCFSubmissions("new", "old");
+  assert.deepEqual([...solves.keys()], ["cf:279B"]);
+  rows = [submission("unrelated")];
+  await assert.rejects(fetchCFSubmissions("new", "old"), /Unexpected Codeforces submission/);
+});
 
 test("live checks pick up new solves between deployments and keep them through an outage", async t => {
   const config = { spreadsheet: { id: "test", cses: "CSES", usacoGuide: ["USACO Gold"] } };

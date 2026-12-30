@@ -6,13 +6,13 @@ function bump(map, key) {
 }
 
 // ---------------------------------------------------------------- Codeforces
-export async function fetchCodeforces(handle, timezone) {
+export async function fetchCodeforces(handle, timezone, previousHandle) {
   const api = "https://codeforces.com/api";
   const [info] = (await getJSON(`${api}/user.info?handles=${encodeURIComponent(handle)}`)).result;
   await sleep(2100); // CF asks for at most one call per 2s
   const rating = (await getJSON(`${api}/user.rating?handle=${encodeURIComponent(handle)}`)).result;
   await sleep(2100);
-  const firstAC = await fetchCFSubmissions(handle);
+  const firstAC = await fetchCFSubmissions(handle, previousHandle);
   const daily = {};
   const byRating = {};
   const tags = {};

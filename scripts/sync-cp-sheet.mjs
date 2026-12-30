@@ -7,7 +7,7 @@ import { reconcile, makeBatch } from "./cp-reconcile.mjs";
 
 const file = path => new URL("../" + path, import.meta.url);
 const read = async path => JSON.parse(await readFile(file(path), "utf8"));
-const { spreadsheet, handles } = await read("config.json");
+const { spreadsheet, handles, codeforcesAliases } = await read("config.json");
 const local = ".cp-sync/check.json";
 const check = await read(local).catch(error => {
   if (error.code !== "ENOENT") throw error;
@@ -24,7 +24,7 @@ if (process.argv[2] === "--requests") {
 } else {
   const [site, cache, tabs, cf, ac] = await Promise.all([
     read("data/cp.json"), read("data/cp-state.json"), loadTabs(spreadsheet),
-    fetchCFSubmissions(handles.codeforces).catch(error => error),
+    fetchCFSubmissions(handles.codeforces, codeforcesAliases?.[handles.codeforces]).catch(error => error),
     fetchACSubmissions(handles.atcoder).catch(error => error),
   ]);
   const now = Date.now();

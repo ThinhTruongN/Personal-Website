@@ -183,7 +183,7 @@ state.sheetId = config.spreadsheet.id;
 
 const out = { updatedAt: new Date().toISOString(), timezone: TZ, errors: {} };
 const jobs = {
-  codeforces: () => fetchCodeforces(handles.codeforces, TZ),
+  codeforces: () => fetchCodeforces(handles.codeforces, TZ, config.codeforcesAliases?.[handles.codeforces]),
   atcoder: () => fetchAtCoder(handles.atcoder, TZ),
   leetcode: () => fetchLeetCode(handles.leetcode),
   sheet: () => fetchSheet(),

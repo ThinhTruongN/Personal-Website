@@ -37,12 +37,14 @@ export function validateHistory(next, previous = {}) {
   if (missing.length) throw new Error(`Incomplete history. Missing ${missing.length} previously accepted problems`);
 }
 
-export async function fetchCFSubmissions(handle) {
+export async function fetchCFSubmissions(handle, previousHandle = handle) {
   const subs = (await getJSON(`https://codeforces.com/api/user.status?handle=${encodeURIComponent(handle)}`)).result;
 
   const firstAC = new Map(); // key -> {t, rating, tags}
   for (const s of subs) {
-    if (!s.author?.members?.some(m => sameHandle(m.handle, handle)) || !Number.isFinite(s.creationTimeSeconds)) {
+    // After a rename, older submissions can still list the previous handle.
+    const matches = s.author?.members?.some(m => sameHandle(m.handle, handle) || sameHandle(m.handle, previousHandle));
+    if (!matches || !Number.isFinite(s.creationTimeSeconds)) {
       throw new Error("Unexpected Codeforces submission");
     }
     if (s.verdict !== "OK") continue;

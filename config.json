@@ -3,9 +3,12 @@
   "tagline": "Mathematics and Statistics at UC Berkeley · machine learning research",
   "timezone": "UTC",
   "handles": {
-    "codeforces": "NomNomFull",
+    "codeforces": "ThinhN",
     "atcoder": "NomNomCode",
     "leetcode": "NomNomCode"
+  },
+  "codeforcesAliases": {
+    "ThinhN": "NomNomFull"
   },
   "spreadsheet": {
     "id": "1L_uJc8-Byz1SYtqc-aYfMcaGep4CfA1Oir8VyN94M3w",

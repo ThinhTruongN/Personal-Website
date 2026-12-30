@@ -65,7 +65,9 @@ export async function refreshLive(published, cache, config, previous) {
   data.errors ??= {};
   const jobs = [];
   if (data.codeforces) {
-    jobs.push(updatePlatform("codeforces", () => fetchCodeforces(data.codeforces.handle, data.timezone), data, state.ratings));
+    const handle = data.codeforces.handle;
+    const previousHandle = config.codeforcesAliases?.[handle];
+    jobs.push(updatePlatform("codeforces", () => fetchCodeforces(handle, data.timezone, previousHandle), data, state.ratings));
   }
   if (data.atcoder) {
     jobs.push(updatePlatform("atcoder", () => fetchAtCoder(data.atcoder.handle, data.timezone, data.atcoder), data, state.ratings));
