@@ -1,6 +1,9 @@
 {
- "updatedAt": "2026-12-30T16:44:43.699Z",
+ "updatedAt": "2026-12-30T18:40:44.719Z",
  "timezone": "UTC",
+ "errors": {
+  "codeforces": "HTTP 400 for https://codeforces.com/api/user.rating?handle=NomNomFull"
+ },
  "codeforces": {
   "handle": "NomNomFull",
   "url": "https://codeforces.com/profile/NomNomFull",
