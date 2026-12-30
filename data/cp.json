@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T01:21:09.958Z",
+ "updatedAt": "2026-12-30T16:44:43.699Z",
  "timezone": "UTC",
  "codeforces": {
   "handle": "NomNomFull",
@@ -253,6 +253,7 @@
   "tags": {
    "data structures": 60,
    "dp": 85,
+   "greedy": 179,
    "graphs": 21,
    "shortest paths": 6,
    "brute force": 72,
@@ -262,12 +263,11 @@
    "binary search": 54,
    "bitmasks": 25,
    "divide and conquer": 10,
-   "2-sat": 4,
-   "greedy": 178,
    "implementation": 100,
    "two pointers": 37,
    "constructive algorithms": 83,
    "dfs and similar": 28,
+   "2-sat": 3,
    "dsu": 14,
    "graph matchings": 3,
    "interactive": 6,
