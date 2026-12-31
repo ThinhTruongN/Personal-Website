@@ -17,10 +17,11 @@ export function reconcile({ tabs, feeds, handles, site, cache, previous = {}, no
       if (feed instanceof Error) throw feed;
       if (!feed?.size) throw new Error("Empty acceptance history");
       const accepted = snapshot([...feed.keys()].map(key => ({ key, rating: null })));
-      validateHistory(accepted, prior.accepted);
+      const rejected = Object.keys(snapshot([...feed.rejected ?? []].map(key => ({ key }))));
+      validateHistory(accepted, prior.accepted, rejected);
       if (sameHandle(site[source]?.handle, handle)) {
-        validateHistory(accepted, cache.ratings[source]);
-        if (feed.size < site[source].solved) throw new Error("Submission count dropped");
+        const dropped = validateHistory(accepted, cache.ratings[source], rejected);
+        if (feed.size < site[source].solved - dropped) throw new Error("Submission count dropped");
       }
       state[source].accepted = accepted;
     } catch (error) {

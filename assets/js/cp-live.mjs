@@ -17,12 +17,12 @@ async function problemIds(keys) {
 
 async function updatePlatform(name, fetchPlatform, data, ratings) {
   try {
-    const { _rated, _warning, ...platform } = await fetchPlatform();
+    const { _rated, _rejected = [], _warning, ...platform } = await fetchPlatform();
     if (!sameHandle(platform.handle, data[name].handle)) throw new Error("Unexpected account");
-    const idOf = await problemIds(new Set(_rated.map(problem => problem.key)));
+    const idOf = await problemIds(new Set([..._rated.map(problem => problem.key), ..._rejected]));
     const next = snapshot(_rated, ratings[name], idOf);
-    validateHistory(next, ratings[name]);
-    if (platform.solved < data[name].solved) throw new Error("Incomplete submission history");
+    const dropped = validateHistory(next, ratings[name], _rejected.map(idOf));
+    if (platform.solved < data[name].solved - dropped) throw new Error("Incomplete submission history");
     ratings[name] = next;
     data[name] = platform;
     if (_warning) data.errors[name] = _warning;

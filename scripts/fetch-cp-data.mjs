@@ -197,12 +197,13 @@ for (const [name, job] of Object.entries(jobs)) {
   }
   try {
     process.stdout.write(`Fetching ${name}… `);
-    const { _rated, _dates, _estimates, _warning, ...data } = await job();
+    const { _rated, _rejected = [], _dates, _estimates, _warning, ...data } = await job();
     if (_warning) out.errors[name] = _warning;
     if (name !== "sheet" && !sameHandle(data.handle, handles[name])) throw new Error("Unexpected account");
     const next = snapshot(_rated, out.errors[name] ? ratings[name] : undefined);
-    if (name === "codeforces" || name === "atcoder") validateHistory(next, ratings[name]);
-    if (name !== "sheet" && data.solved < (previous[name]?.solved ?? 0)) {
+    const rejected = Object.keys(snapshot(_rejected.map(key => ({ key }))));
+    const dropped = name === "codeforces" || name === "atcoder" ? validateHistory(next, ratings[name], rejected) : 0;
+    if (name !== "sheet" && data.solved < (previous[name]?.solved ?? 0) - dropped) {
       throw new Error("Incomplete submission history");
     }
     ratings[name] = next;

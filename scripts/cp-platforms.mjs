@@ -42,6 +42,7 @@ export async function fetchCodeforces(handle, timezone, previousHandle) {
     tags,
     daily,
     _rated: [...firstAC].map(([key, v]) => ({ key, rating: v.rating })),
+    _rejected: [...firstAC.rejected],
   };
 }
 
@@ -68,7 +69,9 @@ export async function fetchAtCoder(handle, timezone, previous) {
   const _warning = models ? undefined : "Difficulty estimates unavailable";
   const _rated = [...firstAC.keys()].map((key) => ({ key, rating: atcoderToCF(models?.[key.slice(3)]?.difficulty) }));
 
-  if (previous) return { ...previous, solved: firstAC.size, daily, _rated, _warning };
+  const _rejected = [...firstAC.rejected];
+
+  if (previous) return { ...previous, solved: firstAC.size, daily, _rated, _rejected, _warning };
 
   const last = rated.at(-1);
   return {
@@ -87,7 +90,7 @@ export async function fetchAtCoder(handle, timezone, previous) {
     })),
     solved: firstAC.size,
     daily,
-    _rated, _warning,
+    _rated, _rejected, _warning,
   };
 }
 
