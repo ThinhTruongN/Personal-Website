@@ -68,10 +68,14 @@ jobs:
         if: steps.publish.outputs.needed == 'true'
         run: node scripts/page-meta.mjs
 
+      - name: Stage the public website
+        if: steps.publish.outputs.needed == 'true'
+        run: rsync -a --exclude=job-assistant --exclude=.git --exclude=.github ./ "$RUNNER_TEMP/site/"
+
       - uses: actions/upload-pages-artifact@v3
         if: steps.publish.outputs.needed == 'true'
         with:
-          path: .
+          path: ${{ runner.temp }}/site
 
       - id: deploy
         if: steps.publish.outputs.needed == 'true'
