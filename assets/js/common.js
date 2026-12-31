@@ -9,7 +9,8 @@
 
   // Share one cache key per five-minute window across the home page and dashboard.
   // Background tabs catch up when visible. Keep the previous view on network errors.
-  site.watchStats = (render, onError) => {
+  // Without `live`, a page shows only the published numbers and asks no other site.
+  site.watchStats = (render, onError, { live = true } = {}) => {
     const interval = 5 * 60 * 1000;
     let busy = false;
     let previous;
@@ -20,6 +21,7 @@
         const version = Math.floor(Date.now() / interval);
         const published = await site.getJSON(`data/cp.json?v=${version}`);
         if (!previous) render(published);
+        if (!live) return;
         const [{ refreshLive }, cache, config] = await Promise.all([
           import("./cp-live.mjs"),
           site.getJSON(`data/cp-state.json?v=${version}`),

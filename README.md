@@ -24,7 +24,7 @@ To add a project or paper, add an entry to the JSON file — no code changes nee
 | LeetCode | contest rating history, solved by difficulty, submissions per day | `leetcode.com/graphql` |
 | Google Sheet | CSES and USACO Guide curriculum progress | public CSV export |
 
-The homepage and competitive programming page show the published snapshot first. While visible, they check Codeforces, AtCoder Problems and the public spreadsheet every five minutes and on return to the tab. Each check uses the same counting rules as the GitHub Action. LeetCode and AtCoder contest history come from the published snapshot because those APIs require a server-side request. The dashboard shows the last browser check and the last published change.
+The homepage shows the published snapshot and checks for a newer one every five minutes. The competitive programming page shows the same snapshot first. While visible, it also checks Codeforces, AtCoder Problems and the public spreadsheet every five minutes and on return to the tab. Each check uses the same counting rules as the GitHub Action. LeetCode and AtCoder contest history come from the published snapshot because those APIs require a server-side request. The dashboard shows the last browser check and the last published change.
 
 Live checks use Web Crypto, available on HTTPS and localhost. A new undated sheet solve gets a provisional date when the browser first sees it. The next published snapshot supplies the shared date.
 
@@ -32,6 +32,8 @@ Notes:
 - **LeetCode daily counts are submissions**, not unique solves — LeetCode doesn't expose per-day solves publicly.
 - **Problems solved** counts each linked task once across Codeforces, AtCoder and the spreadsheet. Known LeetCode links are counted through the LeetCode profile total.
 - **Ratings** appear once a platform has at least five rated contests (`MIN_RATED` in `assets/js/cp-activity.mjs`).
+- **Days** use the `timezone` in `config.json`. LeetCode reports its calendar in UTC days only, so an evening submission there can appear on the next day.
+- **A solve counts after the final tests.** A solution that passes the pretests of a running contest waits. One that is hacked or fails later leaves the totals again, and a reply that merely lacks known solves is not trusted.
 - The spreadsheet must stay shared as "Anyone with the link can view".
 
 ### CSES and USACO Guide tracking
@@ -42,7 +44,7 @@ For Codeforces, AtCoder and LeetCode links, the website uses the configured acco
 
 Keep `NAME` filled in. If `LINK` is blank, the site uses the tab, category and name as a temporary identifier. Fill in the link to enable matching across tabs. The `Rating (CF estimate)` column accepts values like `1600` and `1,600`. Missing or invalid values count as unrated.
 
-New sheet solves appear in the heatmap and streaks on the first refresh that sees them, using the configured timezone (currently UTC). For exact dates or historical backfill, add an optional `SOLVE DATE` column and enter `YYYY-MM-DD` on solved rows. US dates such as `12/21/2026` also work. The earliest valid date on matching solved rows wins. The first import leaves old undated solves out of the calendar. Clearing all matching Yes entries removes the solve on the next refresh.
+New sheet solves appear in the heatmap and streaks on the first refresh that sees them, using the configured timezone (currently Pacific time). For exact dates or historical backfill, add an optional `SOLVE DATE` column and enter `YYYY-MM-DD` on solved rows. US dates such as `12/21/2026` also work. The earliest valid date on matching solved rows wins. The first import leaves old undated solves out of the calendar. Clearing all matching Yes entries removes the solve on the next refresh.
 
 If a verified platform problem has no rating, the chart uses the tracking sheet’s estimate when available. The previous activity log in `data/sheet-solved.json` has been migrated into the current cache.
 
@@ -84,6 +86,8 @@ node scripts/page-meta.mjs
 It writes the title, description, address and preview image of every page into its `<head>`, where Slack, LinkedIn and messaging apps look for them. The title and description come from the page itself. The deployment runs the same script. The images are in `assets/img/previews/` (1200 × 630) and contain no address, so a new domain does not change them.
 
 ### Run locally
+
+Run `node scripts/check-cp-data.mjs` to compare the published dashboard with fresh submissions, the LeetCode profile and the six spreadsheet tabs. It reports the unique total, curriculum counts, activity and any mismatched rows. The activity check uses published LeetCode dates. The command reads public data without editing the spreadsheet or saving changes.
 
 ```sh
 node --test tests/*.test.mjs      # offline regression tests

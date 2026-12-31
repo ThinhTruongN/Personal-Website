@@ -41,5 +41,5 @@ import { showsRating } from "./cp-activity.mjs?v=2";
     const el = document.getElementById("home-cp");
     const line = cpLine(cp);
     if (el.innerHTML !== line) el.innerHTML = line;
-  });
+  }, undefined, { live: false });
 })();
