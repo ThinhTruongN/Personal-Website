@@ -11,7 +11,7 @@ Projects, research, publications and competitive-programming progress. Plain HTM
 | Research | `research.html` | `content/research.json` (PDFs/figures in `assets/research/`) |
 | Competitive Programming | `competitive-programming.html` | `data/cp.json` (auto-generated) |
 
-To add a project or paper, add an entry to the JSON file — no code changes needed. Your name and tagline live in `config.json`. The research page renders PDFs in-page with [PDF.js](https://mozilla.github.io/pdf.js/) (Apache-2.0), vendored in `assets/vendor/`.
+To add a project or paper, add an entry to the JSON file — no code changes needed. Your name, tagline and the address of the site live in `config.json`. The research page renders PDFs in-page with [PDF.js](https://mozilla.github.io/pdf.js/) (Apache-2.0), vendored in `assets/vendor/`.
 
 ## Competitive programming data
 
@@ -72,6 +72,16 @@ This writes `data/leetcode-solved.json` (problem names and dates only — the co
 ### Configure
 
 Edit `config.json`: set your handles, and optionally `timezone` (an IANA name like `America/New_York`) so days are bucketed in your local time.
+
+### Site address and link previews
+
+`site` in `config.json` is the only place with the address of the website, without a slash at the end. After buying a domain, change it there and run:
+
+```sh
+node scripts/page-meta.mjs
+```
+
+It writes the title, description, address and preview image of every page into its `<head>`, where Slack, LinkedIn and messaging apps look for them. The title and description come from the page itself. The deployment runs the same script. The images are in `assets/img/previews/` (1200 × 630) and contain no address, so a new domain does not change them.
 
 ### Run locally
 

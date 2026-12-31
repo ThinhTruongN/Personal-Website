@@ -63,6 +63,11 @@ jobs:
             echo "Already published."
           fi
 
+      # So that a new address in config.json reaches every page.
+      - name: Write the site address into the pages
+        if: steps.publish.outputs.needed == 'true'
+        run: node scripts/page-meta.mjs
+
       - uses: actions/upload-pages-artifact@v3
         if: steps.publish.outputs.needed == 'true'
         with:
