@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -33,7 +33,6 @@ jobs:
         run: node scripts/fetch-cp-data.mjs
 
       - name: Commit refreshed data
-        id: refresh
         run: |
           git add data/
           if git diff --cached --quiet; then
@@ -43,17 +42,42 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Update competitive programming data"
             git push
-            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/configure-pages@v5
-        if: github.event_name != 'schedule' || steps.refresh.outputs.changed == 'true'
+        id: pages
+
+      # The site records the commit it was built from. If a deployment fails,
+      # the next scheduled run sees the mismatch and publishes again.
+      - name: Check whether the site needs publishing
+        id: publish
+        env:
+          SITE: ${{ steps.pages.outputs.base_url }}
+        run: |
+          head=$(git rev-parse HEAD)
+          live=$(curl -fsSL --retry 2 --max-time 20 "$SITE/deployed.txt?v=$head" || true)
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ] || [ "$live" != "$head" ]; then
+            echo "$head" > deployed.txt
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Already published."
+          fi
 
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'schedule' || steps.refresh.outputs.changed == 'true'
+        if: steps.publish.outputs.needed == 'true'
         with:
           path: .
 
       - id: deploy
-        if: github.event_name != 'schedule' || steps.refresh.outputs.changed == 'true'
+        if: steps.publish.outputs.needed == 'true'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      # GitHub sometimes cannot find an artifact right after it is uploaded.
+      - name: Wait before retrying
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+
+      - id: retry
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4

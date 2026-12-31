@@ -89,4 +89,4 @@ python3 -m http.server 8000        # then open http://localhost:8000
 3. Settings → Actions → General → Workflow permissions: **Read and write permissions**.
 4. Actions → *Update data and deploy site* → **Run workflow** once.
 
-GitHub schedules a check every five minutes starting two minutes past the hour. GitHub may delay or skip scheduled runs. Scheduled runs commit and publish only changed data. Manual runs and pushes to main always deploy. The daily task that edits Google Sheets runs separately.
+GitHub schedules a check every five minutes starting two minutes past the hour. GitHub may delay or skip scheduled runs. Scheduled runs commit only changed data and publish when `deployed.txt` on the site does not match the latest commit, so a failed deployment is retried on the next run. Manual runs and pushes to main always deploy. The daily task that edits Google Sheets runs separately.
