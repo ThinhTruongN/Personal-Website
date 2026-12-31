@@ -1,5 +1,7 @@
 // Home page: plain lists of research and projects (from content/*.json)
 // and a one-line competitive-programming summary (from data/cp.json).
+import { showsRating } from "./cp-activity.mjs?v=2";
+
 (() => {
   "use strict";
   const { esc, getJSON } = window.site;
@@ -20,8 +22,8 @@
 
   function cpLine(cp) {
     const parts = [];
-    if (cp.codeforces) parts.push(`Codeforces <b>${esc(title(cp.codeforces.rank))}</b> (${fmt(cp.codeforces.rating)})`);
-    if (cp.leetcode) parts.push(`LeetCode <b>${esc(cp.leetcode.badge || "")}</b> (${fmt(cp.leetcode.rating)})`);
+    if (showsRating(cp.codeforces)) parts.push(`Codeforces <b>${esc(title(cp.codeforces.rank))}</b> (${fmt(cp.codeforces.rating)})`);
+    if (showsRating(cp.leetcode)) parts.push(`LeetCode <b>${esc(cp.leetcode.badge || "")}</b> (${fmt(cp.leetcode.rating)})`);
     parts.push(`<b>${fmt(cp.totalSolved)}</b> problems solved`);
     return `${parts.join(" · ")}. <a href="competitive-programming.html">Ratings, activity and progress</a>.`;
   }

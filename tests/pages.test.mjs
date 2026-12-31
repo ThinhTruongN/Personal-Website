@@ -2,7 +2,17 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 
+import { MIN_RATED, showsRating } from "../assets/js/cp-activity.mjs";
+
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+
+test("a rating needs five rated contests", () => {
+  const platform = count => ({ rating: 3, contests: Array(count).fill({ rating: 3 }) });
+  assert.equal(MIN_RATED, 5);
+  assert.deepEqual([0, 1, 4, 5, 27].map(count => showsRating(platform(count))), [false, false, false, true, true]);
+  assert.equal(showsRating(undefined), false);
+  assert.equal(showsRating({ rating: 3 }), false);
+});
 
 test("PDF.js never compiles code from a document", () => {
   // CVE-2024-4367 affects the vendored version unless this is off.

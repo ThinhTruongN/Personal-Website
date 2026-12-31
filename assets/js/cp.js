@@ -1,4 +1,4 @@
-import { PLATFORMS, ACTIVITY, dayIn, toUTC, addDays, buildActivity, dayTotal, streaks } from "./cp-activity.mjs";
+import { PLATFORMS, ACTIVITY, showsRating, dayIn, toUTC, addDays, buildActivity, dayTotal, streaks } from "./cp-activity.mjs?v=2";
 
 // Competitive-programming section: reads data/cp.json (written by
 // scripts/fetch-cp-data.mjs) and draws tiles, rating charts, the activity
@@ -71,17 +71,19 @@ import { PLATFORMS, ACTIVITY, dayIn, toUTC, addDays, buildActivity, dayTotal, st
       const d = data[p.id];
       const head = `<div class="platform-name"><span class="swatch" style="background:var(${p.color})"></span>${p.name}${d ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.handle)} ↗</a>` : ""}</div>`;
       if (!d) return `<div class="platform empty">${head}<p>Add your handle to <code>config.json</code> to show stats.</p></div>`;
-      const rows = [["Max rating", fmt(d.maxRating)], ["Rated contests", fmt(d.contests.length)]];
+      const rated = showsRating(d);
+      const rows = [["Rated contests", fmt(d.contests.length)]];
+      if (rated) rows.unshift(["Max rating", fmt(d.maxRating)]);
       if (p.id === "leetcode") {
         const b = d.solvedByDifficulty;
         rows.push(["Solved", fmt(d.solved)], ["Easy / Med / Hard", `${fmt(b.easy)} / ${fmt(b.medium)} / ${fmt(b.hard)}`]);
-        if (d.topPercentage != null) rows.push(["Top", `${d.topPercentage}%`]);
+        if (rated && d.topPercentage != null) rows.push(["Top", `${d.topPercentage}%`]);
       } else {
         rows.push(["Solved", fmt(d.solved)]);
       }
-      const sub = p.id === "codeforces" ? esc(d.rank) : p.id === "leetcode" ? esc(d.badge || "Contest rating") : "Rating";
+      const sub = !rated ? "Rating" : p.id === "codeforces" ? esc(d.rank) : p.id === "leetcode" ? esc(d.badge || "Contest rating") : "Rating";
       return `<div class="platform">${head}
-        <div class="platform-rating">${fmt(d.rating)}</div>
+        <div class="platform-rating">${rated ? fmt(d.rating) : "—"}</div>
         <div class="platform-rank">${sub}</div>
         <dl class="kv">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
       </div>`;
@@ -92,7 +94,7 @@ import { PLATFORMS, ACTIVITY, dayIn, toUTC, addDays, buildActivity, dayTotal, st
   let ratingPlatform = null;
 
   function renderRatingTabs(data, rerender) {
-    const available = PLATFORMS.filter((p) => data[p.id]?.contests?.length);
+    const available = PLATFORMS.filter((p) => showsRating(data[p.id]));
     if (!ratingPlatform || !available.some((p) => p.id === ratingPlatform)) ratingPlatform = available[0]?.id || null;
     $("rating-tabs").innerHTML = PLATFORMS.map((p) => {
       const ok = available.includes(p);

@@ -31,6 +31,7 @@ Live checks use Web Crypto, available on HTTPS and localhost. A new undated shee
 Notes:
 - **LeetCode daily counts are submissions**, not unique solves — LeetCode doesn't expose per-day solves publicly.
 - **Problems solved** counts each linked task once across Codeforces, AtCoder and the spreadsheet. Known LeetCode links are counted through the LeetCode profile total.
+- **Ratings** appear once a platform has at least five rated contests (`MIN_RATED` in `assets/js/cp-activity.mjs`).
 - The spreadsheet must stay shared as "Anyone with the link can view".
 
 ### CSES and USACO Guide tracking

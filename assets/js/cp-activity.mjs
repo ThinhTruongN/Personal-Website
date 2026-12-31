@@ -4,6 +4,10 @@ export const PLATFORMS = [
   { id: "leetcode", name: "LeetCode", color: "--lc", unit: "submissions" },
 ];
 
+// A rating says little after a few contests, so it stays hidden until there are enough.
+export const MIN_RATED = 5;
+export const showsRating = (platform) => (platform?.contests?.length ?? 0) >= MIN_RATED;
+
 // Locales can use different orders or separators on different browsers.
 export function dayIn(timeZone, date = new Date()) {
   if (!timeZone || timeZone === "UTC") return date.toISOString().slice(0, 10);
