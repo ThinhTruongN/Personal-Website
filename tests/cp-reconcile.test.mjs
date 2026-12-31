@@ -102,3 +102,21 @@ test("write only the SOLVE value and reject edited, moved, stale, formula or inv
   assert.deepEqual(clear.rows[0].values, [{}]);
   assert.equal(clear.fields, "userEnteredValue");
 });
+
+test("LeetCode solves only add marks, and a missing or short list changes nothing", () => {
+  const lc = slug => `https://leetcode.com/problems/${slug}/`;
+  const rows = [row(lc("ipo")), row(lc("ipo"), "No"), row(lc("ipo"), "Skip"), row(lc("other"), "Yes"), row(lc("other"))];
+  const list = { ...feeds, leetcode: new Map([["lc:ipo", 1]]) };
+  const names = { ...handles, leetcode: "carol" };
+  const site = { leetcode: { handle: "carol", solved: 500 } };
+  const result = run(rows, 0, undefined, { feeds: list, handles: names, site });
+  assert.deepEqual(result.changes.map(c => [c.row, c.from, c.to]), [[2, "", "Yes"], [3, "No", "Yes"]]);
+  assert.deepEqual([result.waiting, result.warnings], [[], []]);
+  // Two days later, the unverified Yes is still not cleared.
+  assert.equal(run(rows, 2 * day, result.state, { feeds: list, handles: names, site }).changes.length, 2);
+  for (const leetcode of [undefined, new Error("offline"), new Map()]) {
+    const none = run(rows, 0, undefined, { feeds: { ...feeds, leetcode }, handles: names, site });
+    assert.equal(none.changes.length, 0);
+    assert.equal(none.warnings.length, leetcode ? 1 : 0);
+  }
+});

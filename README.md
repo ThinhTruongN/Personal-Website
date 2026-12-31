@@ -52,11 +52,11 @@ Keep `data/cp-state.json` alongside `data/cp.json`. It stores the solve dates an
 
 ### Daily spreadsheet reconciliation
 
-The GitHub workflow reads the sheet. A separate local scheduled task runs at 9:30 PM Pacific with access to this checkout and the connected Google Sheets account. Keep the computer available for that task. No Google credentials are stored in the website.
+The GitHub workflow reads the sheet. A separate local scheduled task in the Claude app runs at 9:30 PM Pacific with access to this checkout and the connected Google Sheets account. If the app is closed then, the task runs the next time it opens. No Google credentials are stored in the website.
 
-1. `node scripts/sync-cp-sheet.mjs` reads fresh Codeforces and AtCoder submissions and all six tabs. It prints a proposed set of edits and saves comparison history in the ignored `.cp-sync/` folder. Running this command alone does not edit Google Sheets.
+1. `node scripts/sync-cp-sheet.mjs` reads fresh Codeforces and AtCoder submissions, the published LeetCode list and all six tabs. It prints a proposed set of edits and saves comparison history in the ignored `.cp-sync/` folder. Running this command alone does not edit Google Sheets.
 2. For each proposed change, the task reads the native A1:C1 header and A:C on the target row, including formulas and validation. It pipes the resulting Sheets JSON with `spreadsheetId` and `sheets` to `node scripts/sync-cp-sheet.mjs --requests`. This creates a values-only batch for column C. The task applies the batch through the connector and verifies the updated cells.
-3. Accepted submissions set blank or `No` cells to `Yes`. For ordinary public problems, a `Yes` without an acceptance is cleared after matching checks at least 24 hours apart. A failed or incomplete feed suspends edits for that judge and resets the waiting period. Gym, group and EDU problems can receive credit but missing public results never clear them. The task leaves `Skip`, formulas, other judges and other columns alone.
+3. Accepted submissions set blank or `No` cells to `Yes`. For ordinary public problems, a `Yes` without an acceptance is cleared after matching checks at least 24 hours apart. A failed or incomplete feed suspends edits for that judge and resets the waiting period. Gym, group and EDU problems can receive credit but missing public results never clear them. For LeetCode, the task only adds `Yes`, from the published list of solves, and never clears a cell. The task leaves `Skip`, formulas, other judges and other columns alone.
 
 A feed that loses any previously known acceptance is flagged as incomplete. If a judge permanently withdraws a result, inspect the discrepancy before rebuilding the affected cache. Changing an account invalidates its cached results.
 

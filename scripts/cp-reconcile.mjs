@@ -8,7 +8,8 @@ const day = 24 * 60 * 60 * 1000;
 export function reconcile({ tabs, feeds, handles, site, cache, previous = {}, now }) {
   const changes = [], waiting = [], warnings = [];
   const state = {};
-  for (const source of ["codeforces", "atcoder"]) {
+  for (const source of ["codeforces", "atcoder", "leetcode"]) {
+    if (source === "leetcode" && !feeds.leetcode) continue;
     const handle = handles[source];
     const prior = sameHandle(previous[source]?.handle, handle) ? previous[source] : {};
     state[source] = { handle, accepted: prior.accepted, pending: {} };
@@ -19,7 +20,8 @@ export function reconcile({ tabs, feeds, handles, site, cache, previous = {}, no
       const accepted = snapshot([...feed.keys()].map(key => ({ key, rating: null })));
       const rejected = Object.keys(snapshot([...feed.rejected ?? []].map(key => ({ key }))));
       validateHistory(accepted, prior.accepted, rejected);
-      if (sameHandle(site[source]?.handle, handle)) {
+      // The list of LeetCode solves can lag behind the profile, and it only adds marks.
+      if (source !== "leetcode" && sameHandle(site[source]?.handle, handle)) {
         const dropped = validateHistory(accepted, cache.ratings[source], rejected);
         if (feed.size < site[source].solved - dropped) throw new Error("Submission count dropped");
       }
@@ -38,6 +40,7 @@ export function reconcile({ tabs, feeds, handles, site, cache, previous = {}, no
         }
         const from = row.SOLVE || "";
         const solved = feed.has(judge.key);
+        if (source === "leetcode" && !solved) continue;
         if (solved ? !/^(no|n)?$/i.test(from) : !/^y(es)?$/i.test(from)) continue;
         const change = { tab, row: i + 2, link: row.LINK, from, to: solved ? "Yes" : "" };
         if (!solved) {
@@ -79,7 +82,7 @@ export function makeBatch(plan, spreadsheet, now) {
     const judge = judgeProblem(link);
     if (header.slice(0, 3).map(c => c.formattedValue).join(",") !== "LINK,NAME,SOLVE" ||
         !Number.isInteger(row) || row < 2 || !name?.formattedValue || url?.userEnteredValue?.stringValue !== link ||
-        (url.hyperlink && url.hyperlink !== link) || !judge?.key || !["atcoder", "codeforces"].includes(judge.source) ||
+        (url.hyperlink && url.hyperlink !== link) || !judge?.key || !["atcoder", "codeforces", "leetcode"].includes(judge.source) ||
         (!to && !judge.canClear) || !allowed || !expected || (value && value.stringValue !== from) ||
         (status.formattedValue || "") !== from || (status.effectiveValue && !value)) {
       throw new Error(`Sheet changed or cannot verify ${tab} C${row}. Rerun comparison before writing.`);
