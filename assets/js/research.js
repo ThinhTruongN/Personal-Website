@@ -60,7 +60,8 @@
     if (!lib) return fallback();
     try {
       lib.GlobalWorkerOptions.workerSrc = "assets/vendor/pdfjs-3.11.174/pdf.worker.min.js";
-      const doc = await lib.getDocument(url).promise;
+      // Never compile code that a PDF contains (CVE-2024-4367).
+      const doc = await lib.getDocument({ url, isEvalSupported: false }).promise;
       pagesEl.innerHTML = "";
       info.textContent = `${doc.numPages} pages`;
 
