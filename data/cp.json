@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T21:22:05.355Z",
+ "updatedAt": "2027-01-01T22:56:25.202Z",
  "timezone": "America/Los_Angeles",
  "codeforces": {
   "handle": "ThinhN",
@@ -226,7 +226,7 @@
     "place": 327
    }
   ],
-  "solved": 404,
+  "solved": 405,
   "solvedByRating": {
    "800": 93,
    "900": 21,
@@ -246,12 +246,15 @@
    "2300": 8,
    "2400": 7,
    "2500": 2,
+   "2700": 1,
    "2800": 2,
    "2900": 1,
    "3000": 1,
    "unrated": 2
   },
   "tags": {
+   "data structures": 62,
+   "graphs": 24,
    "binary search": 55,
    "greedy": 182,
    "sortings": 53,
@@ -260,8 +263,6 @@
    "shortest paths": 7,
    "trees": 23,
    "constructive algorithms": 85,
-   "data structures": 61,
-   "graphs": 23,
    "math": 145,
    "number theory": 38,
    "combinatorics": 15,
@@ -290,6 +291,7 @@
    "flows": 2
   },
   "daily": {
+   "2027-01-01": 1,
    "2026-12-31": 1,
    "2026-12-30": 4,
    "2026-12-29": 6,
@@ -479,7 +481,7 @@
     "place": 11040
    }
   ],
-  "solved": 25,
+  "solved": 26,
   "daily": {
    "2026-03-26": 1,
    "2026-03-31": 5,
@@ -492,7 +494,8 @@
    "2026-12-01": 1,
    "2026-12-06": 1,
    "2026-12-09": 4,
-   "2026-12-21": 2
+   "2026-12-21": 2,
+   "2027-01-01": 1
   }
  },
  "leetcode": {
@@ -500,7 +503,7 @@
   "url": "https://leetcode.com/u/NomNomCode/",
   "rating": 2287,
   "maxRating": 2287,
-  "topPercentage": 0.59,
+  "topPercentage": 0.58,
   "badge": "Guardian",
   "contests": [
    {
@@ -1059,7 +1062,7 @@
  "sheet": {
   "cses": {
    "name": "CSES",
-   "solved": 104,
+   "solved": 106,
    "total": 400,
    "categories": [
     {
@@ -1069,7 +1072,7 @@
     },
     {
      "name": "Sorting and Searching",
-     "solved": 10,
+     "solved": 11,
      "total": 35
     },
     {
@@ -1144,7 +1147,7 @@
     },
     {
      "name": "Additional Problems I",
-     "solved": 3,
+     "solved": 4,
      "total": 30
     },
     {
@@ -1155,7 +1158,7 @@
    ]
   },
   "usacoGuide": {
-   "solved": 148,
+   "solved": 153,
    "total": 1496,
    "tiers": [
     {
@@ -1334,7 +1337,7 @@
     },
     {
      "name": "Gold",
-     "solved": 92,
+     "solved": 97,
      "total": 434,
      "categories": [
       {
@@ -1439,12 +1442,12 @@
       },
       {
        "name": "More Operations on Sorted Sets",
-       "solved": 8,
+       "solved": 9,
        "total": 12
       },
       {
        "name": "Stacks",
-       "solved": 1,
+       "solved": 3,
        "total": 17
       },
       {
@@ -1459,7 +1462,7 @@
       },
       {
        "name": "DP on Trees - Introduction",
-       "solved": 1,
+       "solved": 3,
        "total": 21
       },
       {
@@ -1948,10 +1951,11 @@
    "2026-12-27": 3,
    "2026-12-29": 3,
    "2026-12-30": 1,
-   "2026-12-31": 2
+   "2026-12-31": 2,
+   "2027-01-01": 3
   }
  },
- "totalSolved": 1248,
+ "totalSolved": 1253,
  "ratingDistribution": {
   "buckets": {
    "800": {
@@ -1975,7 +1979,7 @@
     "codeforces": 19,
     "atcoder": 1,
     "leetcode": 38,
-    "sheet": 13
+    "sheet": 14
    },
    "1200": {
     "codeforces": 25,
@@ -2004,17 +2008,18 @@
     "codeforces": 24,
     "atcoder": 2,
     "leetcode": 16,
-    "sheet": 12
+    "sheet": 13
    },
    "1700": {
     "codeforces": 29,
+    "atcoder": 1,
     "leetcode": 19,
     "sheet": 12
    },
    "1800": {
     "codeforces": 18,
     "leetcode": 15,
-    "sheet": 12
+    "sheet": 13
    },
    "1900": {
     "codeforces": 20,
@@ -2057,6 +2062,7 @@
     "atcoder": 2
    },
    "2700": {
+    "codeforces": 1,
     "leetcode": 2
    },
    "2800": {
