@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T22:56:25.202Z",
+ "updatedAt": "2027-01-02T03:06:46.658Z",
  "timezone": "America/Los_Angeles",
  "codeforces": {
   "handle": "ThinhN",
@@ -226,7 +226,7 @@
     "place": 327
    }
   ],
-  "solved": 405,
+  "solved": 406,
   "solvedByRating": {
    "800": 93,
    "900": 21,
@@ -236,7 +236,7 @@
    "1300": 28,
    "1400": 21,
    "1500": 27,
-   "1600": 23,
+   "1600": 24,
    "1700": 28,
    "1800": 18,
    "1900": 20,
@@ -253,20 +253,20 @@
    "unrated": 2
   },
   "tags": {
+   "dfs and similar": 30,
+   "dp": 87,
+   "trees": 24,
    "data structures": 62,
    "graphs": 24,
    "binary search": 55,
    "greedy": 182,
    "sortings": 53,
-   "dfs and similar": 29,
    "dsu": 16,
    "shortest paths": 7,
-   "trees": 23,
    "constructive algorithms": 85,
    "math": 145,
    "number theory": 38,
    "combinatorics": 15,
-   "dp": 86,
    "brute force": 72,
    "games": 14,
    "bitmasks": 25,
@@ -291,7 +291,7 @@
    "flows": 2
   },
   "daily": {
-   "2027-01-01": 1,
+   "2027-01-01": 2,
    "2026-12-31": 1,
    "2026-12-30": 4,
    "2026-12-29": 6,
@@ -1158,7 +1158,7 @@
    ]
   },
   "usacoGuide": {
-   "solved": 153,
+   "solved": 154,
    "total": 1496,
    "tiers": [
     {
@@ -1337,7 +1337,7 @@
     },
     {
      "name": "Gold",
-     "solved": 97,
+     "solved": 98,
      "total": 434,
      "categories": [
       {
@@ -1462,7 +1462,7 @@
       },
       {
        "name": "DP on Trees - Introduction",
-       "solved": 3,
+       "solved": 4,
        "total": 21
       },
       {
@@ -1955,7 +1955,7 @@
    "2027-01-01": 3
   }
  },
- "totalSolved": 1253,
+ "totalSolved": 1254,
  "ratingDistribution": {
   "buckets": {
    "800": {
@@ -2005,7 +2005,7 @@
     "sheet": 9
    },
    "1600": {
-    "codeforces": 24,
+    "codeforces": 25,
     "atcoder": 2,
     "leetcode": 16,
     "sheet": 13
